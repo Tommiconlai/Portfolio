@@ -45,6 +45,8 @@ src/
 - **Hero**: `--u` vale 1px del Figma (1920×1080). Le misure in `pages.css` sono quelle del file moltiplicate per `--u`, quindi la composizione scala intera. Su telefono e tablet verticale il testo va sopra e la foto entra da destra, sotto.
 - **Riquadro di selezione**: `.sel` sempre visibile, `.pick` su hover; con la tastiera diventa a linea piena ciano. `--out` è la distanza dal contenuto.
 - **Entrata della hero**: `BEAT` in `Hero.jsx` è la scaletta, in battute da 50 ms, e finisce in `data-step`; il resto è CSS (`pages.css`, "entrata"). Nome e foto partono da `--from` (il quadratino). Se la foto tarda, i quadratini lampeggiano ad aspettarla, 3 secondi al massimo. Con movimento ridotto si vede subito tutto.
+- **Easter egg**: quando il nome diventa l'alias, in fondo alla fascia compare `aliasRole` (`profile.js`). Su desktop la fascia si allunga; su telefono il posto è già riservato nel testo.
+- **Banner** (`graphic/banner.webp`): le cifre del telefono sono segnaposto, non rigenerarlo tale e quale dal PDF.
 - **Prova generale** (`data-step="caret"`): il riquadro del nome si anima una volta nel colore del fondo. Non toglierla: alla prima visita la scheda grafica impiega circa 0,15 s a preparare il tratteggio, e senza la prova l'apertura scatta.
 - **Cursore** (`.cursor`): cerchio bianco con `mix-blend-mode: difference`, solo con mouse o trackpad. La freccia di sistema è nascosta, quindi ciò che si clicca deve essere un `<a>` o un `<button>`: è lì che il cerchio si allarga.
 - **Intensità dei `+`**: `opacity: 0.3` su `.grid::before, .grid::after`, sopra a un tratto già al 20%.
@@ -53,7 +55,7 @@ src/
 - **Inter 3.19 statica, non Google Fonts**: la versione variabile ha i contorni sovrapposti e, a solo tratto, A e R mostrano le linee interne.
 - **La griglia si ferma sotto al testo** (`.page :is(p, h2, …)` ha il fondo pieno): senza, i + accesi dal mouse passano dietro alle parole.
 - **La foto è allargata di circa il 14%** in orizzontale come nel Figma: è voluto.
-- Se la hero cambia, rifare `assets/sites/portfolio.webp`.
+- Se la hero cambia, rifare `assets/sites/portfolio.webp` e `public/og-image.png` (1200×630, l'anteprima quando si condivide il link).
 
 ## Convenzioni
 
@@ -73,7 +75,6 @@ src/
 
 ## TODO aperti (INPUT GABRIELE nel codice)
 
-- `og:image` 1200×630 in `/public` + URL in `index.html` (oggi punta a un file che non esiste).
 - Foto del playtest per "Processo di design": in arrivo ad aprile 2027.
 - Logo GB: cliente, anno e richiesta, se si vuole una pagina dedicata. Oggi è una scheda senza link in `/progetti`.
 - Nuove foto per il profilo: per ora c'è quella della hero (`<Portrait />` in `Profilo.jsx`).
