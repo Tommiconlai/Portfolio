@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Portrait from "../components/Portrait";
-import { identity, heroRole } from "../data/profile";
+import { identity, heroRole, aliasRole } from "../data/profile";
 
 const NAMES = [identity.name.split(" ")[0], identity.alias];
 
@@ -87,7 +87,9 @@ function Hero() {
             <span className="hero__letters">{text}{"\u200b"}</span>
           </button>
         </h1>
-        <p className="band">{heroRole}</p>
+        <p className="band">
+          {heroRole} <span className="hero__gamer" data-on={alias && text === name}>{aliasRole}</span>
+        </p>
       </div>
 
       <div className="hero__stage"><Portrait /></div>

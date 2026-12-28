@@ -26,6 +26,7 @@ export const identity = {
 
 // fascia della hero: in inglese come nel Figma
 export const heroRole = "Web, game, graphic & UI/UX designer + developer";
+export const aliasRole = "Gamer"; // easter egg: compare in fondo al ruolo quando il nome diventa l'alias
 
 export const contacts = {
   email: "mailto:tomasso.job@gmail.com",

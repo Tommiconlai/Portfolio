@@ -62,6 +62,7 @@
 }
 /* la fascia finisce sul lato destro del riquadro del nome (x = 974) */
 .hero .band {
+  position: relative;
   width: calc(974 * var(--u));
   margin: 0;
   padding: calc(10 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u)) 0;
@@ -70,6 +71,22 @@
   text-align: right;
   white-space: nowrap;
 }
+
+/* easter egg: con l'alias la fascia si allunga e in fondo compare GAMER, nei suoi colori invertiti */
+.hero__gamer {
+  position: absolute;
+  inset: 0 auto 0 calc(100% - 1px);
+  display: flex;
+  align-items: center;
+  padding: 0 calc(12 * var(--u));
+  border: calc(7 * var(--u)) solid var(--cyan);
+  border-left: 0;
+  background: var(--bg);
+  color: var(--cyan);
+  visibility: hidden;
+  clip-path: inset(-1px 100% -1px 0); /* 1px fuori: sul bordo esatto il ritaglio lo sfumerebbe */
+}
+.hero__gamer[data-on="true"] { visibility: visible; clip-path: inset(-1px); }
 
 /* foto: --p = 1px del Figma, il bordo destro del contenitore la taglia */
 .portrait {
@@ -99,6 +116,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero__name { transition: -webkit-text-stroke-color 0.15s; }
+  .hero__gamer { transition: clip-path 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s; }
   .hero[data-step="open"] .hero__name::after,
   .portrait__face::after { animation: open-box 0.8s var(--at, 0s) cubic-bezier(0.7, 0, 0.15, 1) backwards; }
   .hero__letters,
@@ -136,6 +154,7 @@
   .hero__name { justify-self: start; }
   .hero__name[data-long="true"] { font-size: 0.66em; }
   .hero .band { width: auto; margin-right: var(--pad); padding: 9px 12px 9px var(--pad); font-size: 4.55vw; line-height: 1.25; text-align: left; white-space: normal; text-wrap: balance; }
+  .hero__gamer { position: static; display: inline-block; padding: 0 0.35em; border: 0; } /* nel testo, col posto già riservato: la fascia non si muove */
   /* la foto prende lo spazio che resta sotto il testo */
   .hero__stage { position: relative; container-type: size; }
   .hero .portrait { --p: min(100cqh / 686, 100cqw / 540); }

@@ -163,7 +163,7 @@ Cerchio da 2.75rem centrato sul puntatore, che sostituisce la freccia: rende in 
 - Entrata delle pagine: le linee si aprono dal centro, il riquadro del titolo si traccia da angolo ad angolo, la fascia scivola dal bordo.
 - Entrata della hero, circa 3 secondi: solo la cornice; cursore ciano; «Hi there» battuto a macchina, con due segni in codice ciano che diventano lettere; «I’m» e un quadratino ciano; il quadratino si apre nel riquadro del nome e, insieme, un secondo si apre sulla foto; per ultima la fascia.
 - Il quadratino sono le quattro maniglie sovrapposte: aprendosi, ognuna va al suo angolo. La foto si apre così anche nel profilo.
-- Interazione: il nome si cancella e si riscrive (Gabriele / Tommiconlai) e il riquadro si adatta; la griglia risponde al mouse.
+- Interazione: il nome si cancella e si riscrive (Gabriele / Tommiconlai) e il riquadro si adatta; con Tommiconlai in fondo alla fascia compare GAMER, a colori invertiti; la griglia risponde al mouse.
 - Curva unica: `cubic-bezier(0.16, 1, 0.3, 1)`. Con `prefers-reduced-motion` tutto è immediato.
 
 ## 6. Do's and Don'ts
