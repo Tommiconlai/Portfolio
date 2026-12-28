@@ -59,6 +59,7 @@ src/
 
 - Contenuti solo in `data/profile.js`, pagine = layout.
 - Meta/SEO: React 19 porta in `<head>` i `<title>`/`<meta>` scritti nelle pagine; fallback in `index.html` (OG + Twitter card).
+- Niente CV in PDF: il portfolio fa da CV. Niente sell sheet di SiegeCore: avrebbe lo stesso contenuto della pagina.
 - TODO reali marcati `// TODO [INPUT GABRIELE]` o `// TODO(gabriele):` — mai inventare quei contenuti.
 - Commit in inglese, convenzionali.
 - Nomi file asset **minuscoli**: il sito gira su Linux, **case-sensitive**; un import con maiuscole sbagliate funziona su Windows e si rompe online.
@@ -73,11 +74,10 @@ src/
 ## TODO aperti (INPUT GABRIELE nel codice)
 
 - `og:image` 1200×630 in `/public` + URL in `index.html` (oggi punta a un file che non esiste).
-- Colori esatti delle 4 fazioni SiegeCore (Frost ok, gli altri tre sono segnaposto).
-- Foto del playtest o del prototipo per "Processo di design"; sell sheet PDF (`/assets/Siegecore_SellSheet_IT.pdf`, bottone nascosto finché manca).
+- Foto del playtest per "Processo di design": in arrivo ad aprile 2027.
 - Logo GB: cliente, anno e richiesta, se si vuole una pagina dedicata. Oggi è una scheda senza link in `/progetti`.
 - Nuove foto per il profilo: per ora c'è quella della hero (`<Portrait />` in `Profilo.jsx`).
-- CV/PDF scaricabile; URL Behance.
+- URL Behance: il profilo non è ancora pronto.
 - In `src/assets` restano senza uso `just_me.jpg`, `me_alias.jpg` e i quattro `Logo-*.png`.
 
 ## Gotchas

@@ -38,8 +38,6 @@ const EFFECT_ICONS = [
     { src: segnalinoScudo, label: "Scudo" },
 ];
 
-// TODO(gabriele): colori esatti delle 4 fazioni. Frost = ciano (noto dalle carte),
-// gli altri tre sono segnaposto in attesa dei valori reali.
 const FACTIONS = [
     { name: "RINNOVO", color: "#3fd97a", desc: "Proteggi e cura: porta le tue unità a destinazione, vive." },
     { name: "FROST", color: "#00cfff", desc: "Congela e rallenta: controlla il campo finché il nemico non può più muoversi." },
@@ -113,7 +111,7 @@ function SiegeCore() {
                 <h2>Il processo di design</h2>
                 <div className="process">
                     <article>
-                        {/* TODO(gabriele): foto del playtest o del prototipo fisico. Intanto: gli stati di un'unità. */}
+                        {/* TODO(gabriele): foto del playtest, in arrivo ad aprile 2027. Intanto: gli stati di un'unità. */}
                         <div className="process__media process__media--turns">
                             {[0, 90, 180].map((deg) => (
                                 <img key={deg} src={card} alt="" style={{ rotate: `${deg}deg` }} />
@@ -185,8 +183,6 @@ function SiegeCore() {
                 <p className="lead">
                     Regolamento v1.0 completo · Playtestato in cieco (circuito IDEAG) · In cerca di editore
                 </p>
-                {/* TODO(gabriele): caricare /assets/Siegecore_SellSheet_IT.pdf e mostrare il bottone.
-                    Finché il PDF non esiste, il bottone resta nascosto (niente link rotti). */}
                 <a className="cta" href="mailto:tomasso.job@gmail.com?subject=SiegeCore">
                     Contattami
                 </a>
