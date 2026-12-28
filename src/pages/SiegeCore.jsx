@@ -1,3 +1,4 @@
+import PageHead from "../components/PageHead";
 import RotationDemo from "../components/RotationDemo";
 import * as siegecore from "../assets/siegecore";
 import "../styles/siegecore.css";
@@ -55,72 +56,69 @@ const GALLERY = [
 
 function SiegeCore() {
     return (
-        <div className="siegecore-page siege-case">
-            <title>SiegeCore — Gabriele Tomasso</title>
-            <meta name="description" content="SiegeCore: gioco da tavolo strategico in cui la salute di un'unità è il suo orientamento. Case study di game design, identità visiva e iconografia di Gabriele Tomasso." />
+        <div className="page">
+            <PageHead
+                title="SiegeCore"
+                band="Il danno non uccide. Disorienta."
+                description="SiegeCore: gioco da tavolo strategico in cui la salute di un'unità è il suo orientamento. Case study di game design, identità visiva e iconografia di Gabriele Tomasso."
+            />
             <meta property="og:title" content="SiegeCore — Il danno non uccide. Disorienta." />
             <meta property="og:description" content="Gioco da tavolo strategico 2–4 giocatori: ogni danno ruota la carta di 90° cambiando le sue mosse. Case study di game e graphic design." />
 
-            {/* ───────── 1. HERO ───────── */}
-            <header className="siege-hero">
-                <div className="siege-hero__band" aria-hidden="true" />
-                <div className="siege-hero__content">
-                    <h1 className="siege-hero__title">SIEGECORE</h1>
-                    <p className="siege-hero__tagline">Il danno non uccide. Disorienta.</p>
-                    <p className="siege-hero__role">
+            {/* ───────── INTRO + DEMO ───────── */}
+            <section className="siege-intro">
+                <div className="siege-intro__text">
+                    <p className="lead">
+                        SiegeCore è un gioco da tavolo di strategia per 2 o 4 giocatori. Le unità non hanno
+                        punti vita: la loro salute è il loro orientamento.
+                    </p>
+                    <p>
+                        Ogni danno ruota la carta di 90°, cambiando le direzioni in cui può muoversi — e a
+                        volte ferire le proprie unità è la mossa che apre la strada alla vittoria. Ho
+                        progettato il sistema di gioco, l'identità visiva, le carte e l'intero set di
+                        iconografia degli effetti.
+                    </p>
+                    <p>
                         Game design · Graphic design · Iconografia — Progetto personale
                     </p>
-                    <ul className="siege-chips">
+                    <ul className="siege-facts">
                         <li>2–4 giocatori</li>
                         <li>13+</li>
                         <li>15–60 min</li>
                     </ul>
                 </div>
-            </header>
 
-            {/* ───────── 2. INTRO ───────── */}
-            <section className="siege-sec siege-intro">
-                <p>
-                    SiegeCore è un gioco da tavolo di strategia per 2 o 4 giocatori. Le unità non hanno
-                    punti vita: la loro salute è il loro orientamento. Ogni danno ruota la carta di 90°,
-                    cambiando le direzioni in cui può muoversi — e a volte ferire le proprie unità è la
-                    mossa che apre la strada alla vittoria. Ho progettato il sistema di gioco, l'identità
-                    visiva, le carte e l'intero set di iconografia degli effetti.
-                </p>
-            </section>
-
-            {/* ───────── 3. DEMO ROTAZIONE ───────── */}
-            <section className="siege-sec siege-demo">
-                <h2>La meccanica di rotazione</h2>
-                <p className="siege-sec__lead">
-                    Prova tu: ogni danno ruota l'unità e cambia le caselle che può raggiungere.
-                </p>
-                <RotationDemo cardImage={card} />
-            </section>
-
-            {/* ───────── 4. LE QUATTRO FAZIONI ───────── */}
-            <section className="siege-sec siege-factions">
-                <h2>Le quattro fazioni</h2>
-                <div className="faction-grid">
-                    {FACTIONS.map((f) => (
-                        <div className="faction" key={f.name} style={{ "--faction": f.color }}>
-                            <span className="faction__band" aria-hidden="true" />
-                            <div className="faction__body">
-                                <h3 className="faction__name">{f.name}</h3>
-                                <p>{f.desc}</p>
-                            </div>
-                        </div>
-                    ))}
+                <div className="siege-demo">
+                    <h2>La meccanica di rotazione</h2>
+                    <p>Prova tu: ogni danno ruota l'unità e cambia le caselle che può raggiungere.</p>
+                    <RotationDemo cardImage={card} />
                 </div>
             </section>
 
-            {/* ───────── 5. IL PROCESSO DI DESIGN ───────── */}
-            <section className="siege-sec siege-process">
+            {/* ───────── LE QUATTRO FAZIONI ───────── */}
+            <section className="block">
+                <h2>Le quattro fazioni</h2>
+                <dl className="factions">
+                    {FACTIONS.map((f) => (
+                        <div className="faction" key={f.name} style={{ "--faction": f.color }}>
+                            <dt>{f.name}</dt>
+                            <dd>{f.desc}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </section>
+
+            {/* ───────── IL PROCESSO DI DESIGN ───────── */}
+            <section className="block">
                 <h2>Il processo di design</h2>
-                <div className="process-grid">
-                    <article className="process">
-                        {/* TODO(gabriele): foto del playtest o del prototipo fisico. */}
-                        <div className="process__media process__media--placeholder">Sistema di gioco</div>
+                <div className="process">
+                    <article>
+                        {/* TODO(gabriele): foto del playtest o del prototipo fisico. Intanto: gli stati di un'unità. */}
+                        <div className="process__media process__media--turns">
+                            {[0, 90, 180].map((deg) => (
+                                <img key={deg} src={card} alt="" style={{ rotate: `${deg}deg` }} />
+                            ))}
+                        </div>
                         <h3>Sistema di gioco</h3>
                         <p>
                             Dalla meccanica di rotazione al bilanciamento di quattro fazioni asimmetriche.
@@ -128,9 +126,9 @@ function SiegeCore() {
                         </p>
                     </article>
 
-                    <article className="process">
+                    <article>
                         <div className="process__media">
-                            <img src={iconsWhite} alt="Set completo delle icone effetto" />
+                            <img src={iconsWhite} alt="Set completo delle icone effetto" loading="lazy" />
                         </div>
                         <h3>Iconografia</h3>
                         <p>
@@ -139,9 +137,9 @@ function SiegeCore() {
                         </p>
                     </article>
 
-                    <article className="process">
+                    <article>
                         <div className="process__media">
-                            <img src={playerBoard} alt="Plancia di gioco modulare" />
+                            <img src={playerBoard} alt="Plancia di gioco modulare" loading="lazy" />
                         </div>
                         <h3>Sistema carte e plancia</h3>
                         <p>
@@ -152,48 +150,46 @@ function SiegeCore() {
                 </div>
             </section>
 
-            {/* ───────── 6. ICONOGRAFIA COMPLETA ───────── */}
-            <section className="siege-sec card-explanation">
+            {/* ───────── ICONOGRAFIA COMPLETA ───────── */}
+            <section className="block">
                 <h2>Set di iconografia</h2>
-                <div className="card-icons-grid">
+                <ul className="icons">
                     {EFFECT_ICONS.map((ic) => (
-                        <div className="icon-item" key={ic.label}>
-                            <img src={ic.src} alt={ic.label} />
-                            <p>{ic.label}</p>
-                        </div>
+                        <li className="pick" key={ic.label}>
+                            <img src={ic.src} width="200" height="200" alt="" loading="lazy" />
+                            {ic.label}
+                        </li>
                     ))}
-                </div>
+                </ul>
             </section>
 
-            {/* ───────── 7. GALLERIA COMPONENTI ───────── */}
-            <section className="siege-sec siege-gallery">
+            {/* ───────── GALLERIA COMPONENTI ───────── */}
+            <section className="block">
                 <h2>Galleria componenti</h2>
-                <div className="siege-gallery__grid">
+                <div className="parts">
                     {GALLERY.map((g) => (
-                        <figure className="siege-gallery__item" key={g.label}>
-                            <img src={g.src} alt={g.label} />
+                        <figure className="pick" key={g.label}>
+                            <img src={g.src} alt={g.label} loading="lazy" />
                             <figcaption>{g.label}</figcaption>
                         </figure>
                     ))}
+                    <p className="parts__note">
+                        Le illustrazioni del prototipo sono placeholder generati con AI; l'identità visiva, il
+                        layout delle carte e l'iconografia sono progettati a mano.
+                    </p>
                 </div>
-                <p className="siege-disclaimer">
-                    Le illustrazioni del prototipo sono placeholder generati con AI; l'identità visiva, il
-                    layout delle carte e l'iconografia sono progettati a mano.
-                </p>
             </section>
 
-            {/* ───────── 8. STATO + CTA ───────── */}
-            <section className="siege-sec siege-cta">
-                <p className="siege-status">
+            {/* ───────── STATO + CTA ───────── */}
+            <section className="block">
+                <p className="lead">
                     Regolamento v1.0 completo · Playtestato in cieco (circuito IDEAG) · In cerca di editore
                 </p>
-                <div className="siege-cta__buttons">
-                    {/* TODO(gabriele): caricare /assets/Siegecore_SellSheet_IT.pdf e mostrare il bottone.
-                        Finché il PDF non esiste, il bottone resta nascosto (niente link rotti). */}
-                    <a className="btn-cta btn-cta--primary" href="mailto:tomasso.job@gmail.com?subject=SiegeCore">
-                        Contattami
-                    </a>
-                </div>
+                {/* TODO(gabriele): caricare /assets/Siegecore_SellSheet_IT.pdf e mostrare il bottone.
+                    Finché il PDF non esiste, il bottone resta nascosto (niente link rotti). */}
+                <a className="cta" href="mailto:tomasso.job@gmail.com?subject=SiegeCore">
+                    Contattami
+                </a>
             </section>
         </div>
     );

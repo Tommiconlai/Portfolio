@@ -1,197 +1,181 @@
 ---
 name: Portfolio Gabriele Tomasso
-description: Portfolio game-HUD sci-fi — rosso allerta su nero, glitch e telemetria.
+description: Una tavola di lavoro Figma — griglia di +, cornice chiara, riquadri di selezione, un solo ciano su quasi nero.
 colors:
-  bg: "#0a0a0d"
-  bg-elevated: "#101015"
-  panel: "#14141a"
-  line: "#2a2a32"
-  line-bright: "#3a3a44"
-  ink: "#e8e8ee"
-  ink-dim: "#8a8a96"
-  alert-red: "#E5232B"
-  alert-red-text: "#ff4047"
-  alert-red-deep: "#7a1418"
-  signal-cyan: "#00e5ff"
+  bg: "#111111"
+  ink: "#f1f1f1"
+  ink-2: "#b8b8b8"
+  cyan: "#6ae4e4"
+  media-black: "#000000"
+  cursor-white: "#ffffff"
 typography:
   display:
-    fontFamily: "Chakra Petch, Bebas Neue, sans-serif"
-    fontSize: "clamp(2.8rem, 9vw, 7rem)"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "0.1em"
-  headline:
-    fontFamily: "Chakra Petch, Bebas Neue, sans-serif"
-    fontSize: "1.3rem"
-    fontWeight: 700
-    lineHeight: 1.1
-    letterSpacing: "0.22em"
-  body:
-    fontFamily: "Rajdhani, Inter, sans-serif"
-    fontSize: "1rem"
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "min(6rem, (100vw - 2 * pad) / (letters * 0.68))"
     fontWeight: 500
-    lineHeight: 1.5
+    lineHeight: 1.0625
+    letterSpacing: "-0.0085em"
+  headline:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "clamp(1.75rem, 2.5vw, 3rem)"
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: "normal"
+  title:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: "normal"
+  body:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.55
     letterSpacing: "normal"
   label:
-    fontFamily: "Share Tech Mono, Courier New, monospace"
-    fontSize: "0.72rem"
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "15px"
     fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0.15em"
+    lineHeight: 1.33
+    letterSpacing: "normal"
 rounded:
   none: "0px"
+  line: "1px"
+  pill: "3px"
 spacing:
-  xs: "0.4rem"
-  sm: "0.8rem"
-  md: "1.25rem"
+  xs: "0.5rem"
+  sm: "1rem"
+  md: "1.5rem"
   lg: "2rem"
-  xl: "3rem"
+  xl: "clamp(4rem, 12vh, 7.5rem)"
 components:
-  panel:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.ink}"
+  band:
+    backgroundColor: "{colors.cyan}"
+    textColor: "{colors.bg}"
     rounded: "{rounded.none}"
-    padding: "1.25rem"
-  tab-ghost:
-    backgroundColor: "{colors.bg-elevated}"
-    textColor: "{colors.ink-dim}"
+    padding: "0.3125em"
+  nav-link:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.ink}"
     typography: "{typography.label}"
     rounded: "{rounded.none}"
-    padding: "10px 18px"
-  tab-active:
-    backgroundColor: "{colors.alert-red}"
-    textColor: "#ffffff"
+    padding: "7px 11px"
+  nav-link-active:
+    backgroundColor: "{colors.cyan}"
+    textColor: "{colors.bg}"
     typography: "{typography.label}"
     rounded: "{rounded.none}"
-    padding: "10px 18px"
-  card:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.ink}"
+    padding: "7px 11px"
+  cta:
+    backgroundColor: "{colors.cyan}"
+    textColor: "{colors.bg}"
     rounded: "{rounded.none}"
-    padding: "0px"
-  modal:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "2rem"
+    padding: "0.6em 1em"
+  pill:
+    backgroundColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    width: "28px"
+    height: "9px"
 ---
 
 # Design System: Portfolio Gabriele Tomasso
 
 ## 1. Overview
 
-**Creative North Star: "Combat HUD"**
+**Creative North Star: "La tavola di lavoro"**
 
-Il sistema è l'overlay di mira di un gioco sci-fi: nero quasi assoluto solcato da una sola frequenza rossa d'allerta, telemetria mono che scorre negli angoli, brackets e tick che incorniciano ogni modulo, un velo di scanline e glitch cromatici che ricordano che stai guardando uno schermo, non una pagina. Niente è "decorato": tutto è strumentazione. I pannelli sono moduli di un'interfaccia, le tab sono comandi fisici, le finestre di dettaglio sono `*.EXE` con i loro controlli `_ □ ×`.
+Il sito è un file di design aperto. Il fondo è la griglia della tavola, il titolo è un oggetto selezionato con le sue maniglie, l'elemento sotto il mouse riceve lo stesso riquadro. Chi guarda vede insieme il lavoro e lo strumento con cui è fatto.
 
-L'identità rifiuta categoricamente il portfolio-a-griglia anonimo (la lastra Behance/Dribbble di card tutte uguali): qui l'interfaccia stessa è una prova di mestiere, non un contenitore neutro. Rifiuta anche il template SaaS pulito, il pastello, e il look istituzionale senza voce. Il rosso non è un accento "carino": è un segnale d'allerta usato con parsimonia, e la sua rarità è ciò che lo rende forte.
+La fonte è la hero disegnata da Gabriele in Figma ("Portfolio TG", 1920×1080): le misure in codice sono quelle del file. Le altre pagine usano solo gli elementi già presenti lì.
 
-La densità è alta ma ordinata: gerarchia spietata pensata per chi (recruiter) ha cinque secondi. Il colpo d'occhio dà subito ruolo e qualità; il dettaglio premia chi resta.
+**Caratteristiche:**
+- Fondo quasi nero `#111`, un solo tono chiaro `#F1F1F1`, un solo colore: il ciano `#6AE4E4`.
+- Griglia di `+` ogni 63px, appena visibile; quelli vicini al mouse si accendono in ciano.
+- Cornice da 2px con una tacca sopra e una sotto. Quella sotto contiene il menu.
+- Titoli a solo contorno, dentro un riquadro di selezione tratteggiato.
+- Fasce ciano piene che escono sempre dal bordo sinistro dello schermo.
+- Cursore a cerchio che rende in negativo ciò che ha sotto.
 
-**Key Characteristics:**
-- Fondo nero `#0a0a0d`, una sola frequenza rossa `#E5232B`, ciano `#00e5ff` solo come disturbo di segnale.
-- Angoli a 90° o smussati a 45° via `clip-path`; **mai** raggi arrotondati.
-- Tipografia tripla: display condensato, body tecnico, mono per la telemetria.
-- Profondità data dal **glow rosso**, non da ombre morbide. Superfici piatte a riposo.
-- Movimento come segnale: glitch, tilt 3D, scanline, tear — sempre con alternativa `reduced-motion`.
+## 2. Colors
 
-## 2. Colors: La Palette Allerta
-
-Monocromia fredda e scura interrotta da un unico rosso d'emergenza; il ciano esiste solo come artefatto di glitch, mai come secondo colore di brand.
+Quasi nero, quasi bianco e una sola tinta.
 
 ### Primary
-- **Alert Red** (`#E5232B`): la frequenza del sistema. Tab attiva, bordi in focus, tick dei pannelli, CTA, glow. Usata su ≤15% di superficie: è un segnale, non una tinta di sfondo.
-- **Alert Red Text** (`#ff4047`): variante più chiara **solo per testo piccolo** rosso su dark (label mono, kicker, ruoli). Garantisce AA ≥4.5:1 dove `#E5232B` scende a ~4.1:1. Non usarla per fill/bordi/glow — lì resta `#E5232B`.
-- **Alert Red Deep** (`#7a1418`): rosso spento per fill di stato, gradienti di fallback, hover affondati.
-
-### Secondary
-- **Signal Cyan** (`#00e5ff`): esclusivamente artefatto. Layer di glitch cromatico sul titolo, linea di tear, aberrazione su hover. Non compare mai come colore "buono" di UI.
+- **Ciano** (`#6AE4E4`): contorno dei titoli, fasce, maniglie dei riquadri, pagina attiva, bottoni, focus. Sul fondo ha contrasto 12:1, in entrambi i versi.
 
 ### Neutral
-- **Void** (`#0a0a0d`): il fondo. Lo schermo spento su cui tutto galleggia.
-- **Void Elevated** (`#101015`): superfici di secondo livello, fill di icone/fallback.
-- **Panel** (`#14141a`, spesso translucido `rgba(18,18,24,0.82)`): il materiale dei moduli HUD.
-- **Line** (`#2a2a32`) / **Line Bright** (`#3a3a44`): bordi e divisori; il bright segna i moduli più importanti (modale, finestre).
-- **Ink** (`#e8e8ee`): testo primario.
-- **Ink Dim** (`#8a8a96`): testo secondario, label mono, stati a riposo.
+- **Fondo** (`#111111`): tutta la pagina. Non ci sono pannelli più chiari sopra.
+- **Chiaro** (`#F1F1F1`): testo principale, cornice, pastiglie, triangoli, tratteggio dei riquadri. Al 22% i filetti tra le righe, al 6% la griglia.
+- **Testo secondario** (`#B8B8B8`): descrizioni, date, didascalie (9.5:1).
+- **Nero pieno** (`#000000`): solo dietro alle immagini che hanno già il fondo nero.
+- **Bianco pieno** (`#FFFFFF`): solo nel cursore, dove serve a ottenere il negativo esatto.
 
 ### Named Rules
-**The One Frequency Rule.** C'è un solo colore vivo nel sistema: il rosso. Se una schermata ha bisogno di un "secondo accento", la risposta è peso, dimensione o mono — non un'altra tinta. Il ciano non conta: è rumore, non colore.
-
-**The Glow-Not-Gray Rule.** Testo grigio su fondo rosso è proibito (si slava). Su superfici colorate usa una tinta più scura dello stesso rosso o una trasparenza dell'inchiostro, mai `--ink-dim` piatto.
+**Un solo colore.** Se una schermata chiede un secondo accento, la risposta è dimensione, peso o spazio. Fanno eccezione i colori che appartengono ai contenuti: le quattro fazioni di SiegeCore, i loghi, gli screenshot.
 
 ## 3. Typography
 
-**Display Font:** Chakra Petch (fallback Bebas Neue, sans-serif)
-**Body Font:** Rajdhani (fallback Inter, sans-serif)
-**Label/Mono Font:** Share Tech Mono (fallback Courier New, monospace)
-
-**Character:** un trio da plancia di comando. Chakra Petch è squadrato e tecnico per i titoli; Rajdhani è stretto e leggibile per il corpo; Share Tech Mono fa la telemetria — codici, stati, readout. La coppia non è mai due sans uguali: contrasto su asse (display condensato + mono a larghezza fissa).
+**Font unico:** Inter 3.19, pesi 400 e 500, servito dal sito (`src/assets/fonts`). È la versione usata nel Figma; quella variabile di Google Fonts mostra linee interne nei titoli a solo contorno.
 
 ### Hierarchy
-- **Display** (700, `clamp(2.8rem, 9vw, 7rem)`, lh 1, tracking 0.1em): hero della Intro ("MY PORTFOLIO"), in maiuscolo, con glitch.
-- **Headline** (700, 1.3rem, tracking 0.22em): titoli di pagina/header, maiuscolo spaziato.
-- **Title** (700, ~1.15rem, tracking 0.04em): titoli di modulo (quest, achievement, card).
-- **Body** (500, 1rem, lh 1.5): testo Rajdhani. Tetto riga 65–75ch.
-- **Label** (400, 0.72rem, tracking 0.15em, MAIUSCOLO): Share Tech Mono per readout, breadcrumb, label dei pannelli (`[ PROFILE ]`), stati.
+- **Display** (500, solo contorno, maiuscolo): nome nella hero e titolo di ogni pagina. Il tratto è lo 0.0234em, cioè 3px a 128px. Il corpo si adatta alla parola più lunga, così il titolo non esce mai dallo schermo.
+- **Headline** (400, maiuscolo): titoli di sezione.
+- **Title** (500, 1.5rem): progetti, righe, colonne.
+- **Body** (400, 1.125rem, interlinea 1.55): testo, al massimo 58–60 caratteri per riga.
+- **Label** (400, 15px): voci del menu.
 
 ### Named Rules
-**The Telemetry Rule.** Tutto ciò che è "macchina" (codici, date, stati, breadcrumb, label di modulo) è in Share Tech Mono maiuscolo spaziato. Tutto ciò che è "umano" (bio, descrizioni) è in Rajdhani. Non mescolare i due ruoli.
+**Il contorno è per i titoli.** Un solo titolo a contorno per pagina. Sotto i 30px il testo è sempre pieno.
 
 ## 4. Elevation
 
-Sistema **piatto a riposo, illuminato in risposta**. Non ci sono ombre morbide ambientali: la profondità è data dal glow rosso e dall'inclinazione 3D. Una scanline radiale copre l'intera shell per ricordare lo schermo. I moduli stanno sullo stesso piano del fondo, separati da bordi sottili e da un tick rosso, non da drop-shadow.
-
-### Shadow Vocabulary
-- **Glow** (`box-shadow / drop-shadow: 0 0 12–18px rgba(229,35,43,0.35)`): alone rosso su elementi in focus/hover. È l'unica "ombra" di brand.
-- **Glow Strong** (`… rgba(229,35,43,0.6)`): hover di CTA e elementi caldi.
-- **Lift 3D** (`0 8px 14px rgba(0,0,0,0.45), 0 0 14px var(--glow)`): solo sui bottoni fisici quando si inclinano in hover.
-
-### Named Rules
-**The Flat-Until-Touched Rule.** Le superfici sono piatte. Profondità e ombra compaiono solo come risposta a uno stato (hover, focus, tilt). Un'ombra a riposo è un bug, non uno stile.
+Nessuna ombra, nessun bagliore, nessuna sfumatura. L'unica profondità è l'ordine dei livelli: griglia, contenuto, cornice. Il contenuto che scorre passa sotto le linee e sparisce.
 
 ## 5. Components
 
-### Buttons
-- **Shape:** spigolo vivo a 90° (`border-radius: 0`). I bottoni sono "tasti fisici".
-- **Tab / Ghost:** fondo `--bg-elevated`, testo `--ink-dim` mono, bordo `--line`. Hover = inclinazione 3D (`rotateX(13deg)` con cerniera sul bordo basso) + glow; active = affonda (`rotateX(20deg) scale(0.98)`).
-- **Tab attiva:** fondo `--accent` pieno, testo bianco, glow.
-- **CTA (`.btn-cta`):** stessa famiglia fisica 3D, usata per i call-to-action (mailto, OPEN_PROJECT).
-- **START (Intro):** caso speciale — sagoma SVG a trapezio con ali laterali glow, tilt 3D che segue il puntatore, label su piano Z rialzato.
+### Riquadro di selezione (`.sel`, `.pick`)
+Tratteggio chiaro da 1px con quattro maniglie ciano da 6px, a cavallo del bordo.
+- `.sel`: sempre visibile. Titolo di pagina, nome nella hero, viso nella foto.
+- `.pick`: compare sull'elemento sotto il mouse. Progetti, righe, icone, carte.
+- **Focus da tastiera:** lo stesso riquadro, a linea piena ciano.
+- `--out` è la distanza dal contenuto: 3px, oppure 0.75rem attorno alle immagini.
 
-### Cards / Containers (Panel)
-- **Corner Style:** retto, con smusso a 45° di 12px su due angoli via `clip-path` (`--clip-cut`). Mai arrotondato.
-- **Background:** `--panel` (translucido) o `--panel-solid` per moduli pieni.
-- **Border:** 1px `--line`; tick/bracket rosso come marcatore d'angolo.
-- **Shadow Strategy:** nessuna a riposo (vedi Elevation).
-- **Internal Padding:** `--sp-md` (1.25rem).
-- **Label:** ogni modulo ha un'etichetta mono tipo `[ PROFILE ]` / `QUEST_01`.
+### Fascia (`.band`)
+Ciano pieno, testo `#111` maiuscolo, attaccata al bordo sinistro dello schermo. Sta sotto al titolo e regge il link "Contattami". Nel case study SiegeCore prende il colore di ogni fazione.
 
-### Inputs / Fields
-Il sito è in sola lettura: nessun form di input. (Unico campo "interattivo": link mailto.)
+### Cornice e menu
+Due linee identiche, quella in basso capovolta. Le quattro pastiglie corrispondono alle quattro pagine: si accende quella aperta. Il menu sta nella tacca in basso, con i triangoli al centro che riportano alla hero. Nella hero i triangoli, sopra e sotto, sono ciano. Su telefono la tacca si stringe attorno ai triangoli e le voci si dividono la larghezza.
 
-### Navigation
-- **Bottom nav** fissa, tab mono maiuscole (`01 STATS`, `02 QUESTS`, …), tab attiva rossa. Bottoni fisici 3D.
-- **Mobile (<900px):** nav scrollabile orizzontale, tab attiva auto-centrata; readout e tip ridotti/nascosti.
-- **Header:** breadcrumb `CV / GABRIELE_TOMASSO`, titolo pagina centrato, barra di progresso skew, window controls `_ □ ×`. Su `/projects/*` diventa barra finestra `*.EXE`.
+### Schede progetto
+Immagine e testo senza contenitore. Le immagini Graphic, e la galleria dei lavori vettorizzati, hanno la stessa altezza in ogni riga e larghezza proporzionale; i loghi scuri stanno su un foglio `#F1F1F1`. SiegeCore apre la sezione a tutta larghezza, con il testo allineato in alto all'immagine.
 
-### Signature Component — Glitch Title
-Titolo a tre layer sovrapposti: base + due cloni cromatici (rosso/ciano) che si aprono a fette via `clip-path` su loop sfasati, con scossone occasionale. È la firma del sistema; appare nella Intro e, in variante one-shot, sul nome nella pagina Stats.
+### Bottoni
+Rettangoli ciano pieni o a filo ciano, senza raggio. In hover diventano chiari.
+
+### Foto (`Portrait`)
+Sdraiata, entra dal bordo destro. Tre livelli: foto, riquadro sul viso, testa ritagliata sopra il riquadro. La stessa nella hero e nel profilo.
+
+### Cursore (`.cursor`)
+Cerchio da 2.75rem centrato sul puntatore, che sostituisce la freccia: rende in negativo ciò che ha sotto. Si allarga di una volta e mezza su link e bottoni, al posto della manina. Solo con mouse o trackpad.
+
+### Movimento
+- Entrata delle pagine: le linee si aprono dal centro, il riquadro del titolo si traccia da angolo ad angolo, la fascia scivola dal bordo.
+- Entrata della hero, circa 3 secondi: solo la cornice; cursore ciano; «Hi there» battuto a macchina, con due segni in codice ciano che diventano lettere; «I’m» e un quadratino ciano; il quadratino si apre nel riquadro del nome e, insieme, un secondo si apre sulla foto; per ultima la fascia.
+- Il quadratino sono le quattro maniglie sovrapposte: aprendosi, ognuna va al suo angolo. La foto si apre così anche nel profilo.
+- Interazione: il nome si cancella e si riscrive (Gabriele / Tommiconlai) e il riquadro si adatta; la griglia risponde al mouse.
+- Curva unica: `cubic-bezier(0.16, 1, 0.3, 1)`. Con `prefers-reduced-motion` tutto è immediato.
 
 ## 6. Do's and Don'ts
 
 ### Do:
-- **Do** tenere il rosso `#E5232B` sotto il ~15% della superficie: è un segnale d'allerta, non un colore di sfondo.
-- **Do** usare spigoli a 90° o smussi a 45° (`clip-path`) per ogni contenitore.
-- **Do** mettere in Share Tech Mono maiuscolo tutto ciò che è "telemetria" (codici, date, stati, label di modulo).
-- **Do** dare profondità con il glow rosso e il tilt 3D, lasciando le superfici piatte a riposo.
-- **Do** fornire un'alternativa `prefers-reduced-motion` per ogni FX (glitch, tilt, scanline, tear).
-- **Do** garantire contrasto WCAG AA: attenzione a `--ink-dim` (`#8a8a96`) su nero per testo piccolo.
+- **Do** partire dagli elementi del Figma prima di inventarne altri.
+- **Do** far partire testo e fascia dalla stessa verticale (`--pad`).
+- **Do** dare il fondo pieno al testo che sta sulla griglia.
+- **Do** mantenere il contrasto AA: testo secondario non più scuro di `#B8B8B8`.
 
 ### Don't:
-- **Don't** trasformare il portfolio in una **griglia Behance/Dribbble** di card identiche e anonime: l'interfaccia è parte del lavoro.
-- **Don't** introdurre un secondo colore di brand. Il ciano è solo glitch; tutto il resto è rosso, nero, grigio.
-- **Don't** usare `border-radius` arrotondati: rompono l'identità HUD.
-- **Don't** mettere ombre morbide ambientali a riposo; la profondità è una risposta a uno stato.
-- **Don't** scrivere testo grigio su fondo rosso (si slava): usa un rosso più scuro o una trasparenza dell'inchiostro.
-- **Don't** scadere nel template SaaS pulito, nel pastello o nel look istituzionale senza voce.
+- **Don't** aggiungere un secondo colore di interfaccia.
+- **Don't** usare schede con bordo e fondo, ombre, bagliori o sfumature.
+- **Don't** arrotondare gli angoli: fanno eccezione solo le pastiglie (3px) e le estremità delle linee.
+- **Don't** usare il riquadro come decorazione: indica sempre un oggetto selezionato o puntato.

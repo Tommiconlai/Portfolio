@@ -1,73 +1,57 @@
-import illustrator from "../assets/Logo-Illustrator.png";
+import PageHead from "../components/PageHead";
+import { vectorWorks } from "../data/profile";
+
+const STEPS = [
+  { title: "Analisi del materiale", text: "Raccolta di riferimenti, analisi delle proporzioni e dei colori originali del logo." },
+  { title: "Tracciamento vettoriale", text: "Ridisegno manuale in Adobe Illustrator con penne e curve di Bézier per la massima precisione." },
+  { title: "Ottimizzazione e consegna", text: "Export nei formati richiesti (SVG, AI, PDF, PNG) con palette colori in CMYK e RGB." },
+];
 
 function VectorPage() {
-    return (
-        <div className="siegecore-page">
-            <title>Vettorizzazione Loghi — Gabriele Tomasso</title>
-            <meta name="description" content="Vettorizzazione e ridisegno di loghi per aziende e organizzazioni. Lavori realizzati in Adobe Illustrator da Gabriele Tomasso." />
-            <meta property="og:title" content="Vettorizzazione Loghi — Gabriele Tomasso" />
-            <meta property="og:description" content="Vettorizzazione e ridisegno di loghi per aziende e organizzazioni in Adobe Illustrator." />
-            <div className="scroll-snap-container">
+  return (
+    <div className="page">
+      <PageHead
+        title="Vettorizzazione Loghi"
+        band="Adobe Illustrator"
+        description="Vettorizzazione e ridisegno di loghi per aziende e organizzazioni. Lavori realizzati in Adobe Illustrator da Gabriele Tomasso."
+      />
+      <meta property="og:title" content="Vettorizzazione Loghi — Gabriele Tomasso" />
+      <meta property="og:description" content="Vettorizzazione e ridisegno di loghi per aziende e organizzazioni in Adobe Illustrator." />
 
-                {/* ── HEADER ── */}
-                <section className="siegecore-section siegecore-header">
-                    <div>
-                        <h1>Vettorizzazione Loghi</h1>
-                        <p>
-                            Ridisegno e vettorizzazione di loghi per aziende e organizzazioni,
-                            garantendo qualità scalabile e fedeltà al brand originale.
-                        </p>
-                    </div>
+      <p className="lead">
+        Ridisegno e vettorizzazione di loghi per aziende e organizzazioni,
+        garantendo qualità scalabile e fedeltà al brand originale.
+      </p>
 
-                    <div>
-                        <h2>Programmi usati</h2>
-                        <div>
-                            <img src={illustrator} alt="Logo Illustrator" style={{ width: "40px", height: "40px" }} />
-                        </div>
-                    </div>
-                </section>
-
-                {/* ── GALLERIA LOGHI ── */}
-                <section className="siegecore-section card-explanation">
-                    <h2>Loghi Vettorizzati</h2>
-                    <p style={{ color: "var(--text-secondary, #aaa)", marginBottom: "2rem" }}>
-                        Ogni logo è stato ridisegnato da zero in formato vettoriale SVG/AI
-                        partendo da riferimenti fotografici o logotipi a bassa risoluzione.
-                    </p>
-
-                    {/* Placeholder grid – sostituisci con import reali delle immagini */}
-                    <div className="card-icons-grid">
-                        <div className="vector-placeholder">Logo 1</div>
-                        <div className="vector-placeholder">Logo 2</div>
-                        <div className="vector-placeholder">Logo 3</div>
-                        <div className="vector-placeholder">Logo 4</div>
-                        <div className="vector-placeholder">Logo 5</div>
-                        <div className="vector-placeholder">Logo 6</div>
-                    </div>
-                </section>
-
-                {/* ── PROCESSO ── */}
-                <section className="siegecore-section card-explanation">
-                    <h2>Processo di Lavoro</h2>
-                    <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem", maxWidth: "600px" }}>
-                        <div>
-                            <h3>1 · Analisi del materiale</h3>
-                            <p>Raccolta di riferimenti, analisi delle proporzioni e dei colori originali del logo.</p>
-                        </div>
-                        <div>
-                            <h3>2 · Tracciamento vettoriale</h3>
-                            <p>Ridisegno manuale in Adobe Illustrator con penne e curve di Bézier per la massima precisione.</p>
-                        </div>
-                        <div>
-                            <h3>3 · Ottimizzazione e consegna</h3>
-                            <p>Export nei formati richiesti (SVG, AI, PDF, PNG) con palette colori in CMYK e RGB.</p>
-                        </div>
-                    </div>
-                </section>
-
-            </div>
+      <section className="block">
+        <h2>Lavori vettorizzati</h2>
+        <p className="block__lead">
+          Ogni lavoro è stato ridisegnato da zero in formato vettoriale SVG/AI
+          partendo da riferimenti fotografici o logotipi a bassa risoluzione.
+        </p>
+        <div className="vectors">
+          {vectorWorks.map((w) => (
+            <figure key={w.name} className={w.light ? "vector vector--light pick" : "vector pick"} style={{ "--r": w.ratio }}>
+              <img src={w.image} alt={w.alt} loading="lazy" decoding="async" />
+              <figcaption>{w.name}</figcaption>
+            </figure>
+          ))}
         </div>
-    );
+      </section>
+
+      <section className="block">
+        <h2>Processo di lavoro</h2>
+        <ol className="steps">
+          {STEPS.map((s) => (
+            <li key={s.title}>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+  );
 }
 
 export default VectorPage;

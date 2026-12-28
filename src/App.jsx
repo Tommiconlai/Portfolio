@@ -1,28 +1,47 @@
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
 import Layout from './components/Layout';
-import Intro from './pages/Intro';
-import Stats from './pages/Stats';
-import Quests from './pages/Quests';
-import Achievements from './pages/Achievements';
-import Gallery from './pages/Gallery';
+import Hero from './pages/Hero';
+import Profilo from './pages/Profilo';
+import Percorso from './pages/Percorso';
+import Progetti from './pages/Progetti';
 import SiegeCore from './pages/SiegeCore';
 import VectorPage from './pages/VectorPage';
 import NotFound from './pages/NotFound';
+import { experiences, education } from './data/profile';
+
+// Indirizzi del vecchio sito: i link già condivisi restano validi.
+const MOVED = {
+  '/stats': '/profilo',
+  '/quests': '/esperienze',
+  '/achievements': '/formazione',
+  '/gallery': '/progetti',
+  '/projects/siegecore': '/progetti/siegecore',
+  '/projects/vector': '/progetti/vector',
+};
 
 function App() {
   return (
     <Router>
       <ScrollToTop />
       <Routes>
-        <Route path="/" element={<Intro />} />
         <Route element={<Layout />}>
-          <Route path="/stats" element={<Stats />} />
-          <Route path="/quests" element={<Quests />} />
-          <Route path="/achievements" element={<Achievements />} />
-          <Route path="/gallery" element={<Gallery />} />
-          <Route path="/projects/siegecore" element={<SiegeCore />} />
-          <Route path="/projects/vector" element={<VectorPage />} />
+          <Route path="/" element={<Hero />} />
+          <Route path="/profilo" element={<Profilo />} />
+          <Route
+            path="/esperienze"
+            element={<Percorso title="Esperienze" band="Dal 2015 a oggi" items={experiences} description="Esperienze lavorative di Gabriele Tomasso: grafica, sviluppo e insegnamento." />}
+          />
+          <Route
+            path="/formazione"
+            element={<Percorso title="Formazione" band="Dal 2009 al 2025" items={education} description="Formazione di Gabriele Tomasso: sviluppo, game design e liceo scientifico." />}
+          />
+          <Route path="/progetti" element={<Progetti />} />
+          <Route path="/progetti/siegecore" element={<SiegeCore />} />
+          <Route path="/progetti/vector" element={<VectorPage />} />
+          {Object.entries(MOVED).map(([from, to]) => (
+            <Route key={from} path={from} element={<Navigate to={to} replace />} />
+          ))}
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

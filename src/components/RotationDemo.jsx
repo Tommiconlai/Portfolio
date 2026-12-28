@@ -9,8 +9,7 @@ import { useState } from "react";
  * via CSS transition. `prefers-reduced-motion` disattiva l'animazione
  * tramite la media query in CSS (non serve logica JS).
  *
- * `cardImage` = asset reale della carta unità (ruota con il danno). Senza
- * immagine viene mostrata una carta vettoriale segnaposto.
+ * `cardImage` = asset reale della carta unità (ruota con il danno).
  */
 
 // Direzioni di movimento base (carta dritta): la carta unità reale ha
@@ -82,18 +81,7 @@ function RotationDemo({ cardImage }) {
           className={`rotdemo__card ${destroyed ? "destroyed" : ""}`}
           style={{ "--angle": `${state.angle}deg` }}
         >
-          {cardImage ? (
-            <img className="rotdemo__card-img" src={cardImage} alt="Carta unità SiegeCore" />
-          ) : (
-            <div className="rotdemo__card-inner">
-              <span className="rotdemo__lv">Lv 3</span>
-              <span className="rotdemo__pow">POW 2</span>
-              <span className="rotdemo__name">Viandante di Cryo</span>
-              <span className="rotdemo__arrow rotdemo__arrow--w">◀</span>
-              <span className="rotdemo__arrow rotdemo__arrow--n">▲</span>
-              <span className="rotdemo__arrow rotdemo__arrow--e">▶</span>
-            </div>
-          )}
+          <img src={cardImage} width="814" height="814" alt="Carta unità SiegeCore" />
         </div>
 
         {/* filtro SVG riusato dall'animazione di distruzione (CSS filter: url) */}
@@ -158,14 +146,14 @@ function RotationDemo({ cardImage }) {
         {!destroyed ? (
           <>
             <button className="rotdemo__btn rotdemo__btn--dmg" onClick={hit}>
-              「Infliggi danno」
+              Infliggi danno
             </button>
             <button
               className="rotdemo__btn rotdemo__btn--heal"
               onClick={heal}
               disabled={damage === 0}
             >
-              「Cura」
+              Cura
             </button>
           </>
         ) : (

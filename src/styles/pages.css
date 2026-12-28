@@ -1,0 +1,230 @@
+/* ====================================================================
+   Hero, Profilo, Esperienze/Formazione, Progetti, Vettorizzazione.
+   ==================================================================== */
+
+/* ───────── hero ─────────
+   --u = 1px del Figma. Le misure qui sotto sono quelle del file, moltiplicate per --u:
+   la composizione scala intera con la finestra, legata al centro verticale. */
+.hero {
+  --u: min(100vw / 1920, 100svh / 900);
+  --p: var(--u);
+  --s: max(10px, 16 * var(--u)); /* lato del quadratino da cui si aprono nome e foto */
+  position: relative;
+  height: 100svh;
+  overflow-x: clip;
+}
+.hero__text { position: absolute; left: 0; top: calc(50% - 121 * var(--u)); }
+.hero__title {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  align-items: baseline;
+  column-gap: calc(29 * var(--u));
+  margin: 0 0 calc(14 * var(--u)) calc(142 * var(--u));
+  font-size: calc(128 * var(--u));
+  font-weight: 400;
+  line-height: 1.0625;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.hero__hi { grid-column: 1 / -1; margin: 0 0 calc(-11 * var(--u)) calc(7 * var(--u)); padding-top: calc(4 * var(--u)); font-size: calc(40 * var(--u)); line-height: 1; }
+/* cursore di scrittura: pieno sulla prima riga, quadratino dopo I’M, dove si aprirà il nome */
+.hero__code { font-style: normal; color: var(--cyan); }
+.hero__caret { display: inline-block; width: 0.5em; height: 0.73em; margin-left: 0.1em; background: var(--cyan); }
+.hero__im .hero__caret { width: var(--s); height: var(--s); margin: 0 -1em 0 0.2266em; vertical-align: calc(0.3635em - var(--s) / 2); }
+.hero__name {
+  --from: calc(50% - var(--s) / 2) calc(100% - var(--s)) calc(50% - var(--s) / 2) 0px;
+  padding: 0 0.11em;
+  font-weight: 500;
+  line-height: inherit;
+  letter-spacing: -0.0085em;
+  text-align: left;
+  color: transparent;
+  -webkit-text-stroke: max(1px, 0.0234em) var(--cyan);
+}
+/* stesso perimetro del riquadro; in entrata le lettere sono tagliate sul tratteggio, che sta --out più in dentro del bordo */
+.hero__letters {
+  --from: calc(50% - var(--s) / 2 + var(--out)) calc(100% - var(--s) + var(--out)) calc(50% - var(--s) / 2 + var(--out)) var(--out);
+  --to: 0px;
+  display: block;
+  margin: 0 -0.11em;
+  padding: 0 0.11em;
+}
+/* cursore mentre riscrive */
+.hero__name[data-typing="true"]::before {
+  content: "";
+  position: absolute;
+  right: 0.07em;
+  top: 0.13em;
+  bottom: 0.13em;
+  width: max(1px, calc(2 * var(--u)));
+  background: var(--cyan);
+}
+/* la fascia finisce sul lato destro del riquadro del nome (x = 974) */
+.hero .band {
+  width: calc(974 * var(--u));
+  margin: 0;
+  padding: calc(10 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u)) 0;
+  font-size: calc(30.4 * var(--u));
+  line-height: calc(39 * var(--u));
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* foto: --p = 1px del Figma, il bordo destro del contenitore la taglia */
+.portrait {
+  position: absolute;
+  left: calc(100% - 532 * var(--p));
+  top: calc(50% - 343 * var(--p));
+  width: calc(800 * var(--p));
+  height: calc(686 * var(--p));
+}
+.portrait > * { position: absolute; }
+.portrait img { max-width: none; }
+.portrait__me { inset: 0; width: 100%; height: 100%; }
+.portrait__face { --from: calc(50% - var(--s) / 2); left: calc(58 * var(--p)); top: calc(210 * var(--p)); width: calc(335 * var(--p)); height: calc(310 * var(--p)); }
+.portrait__head { left: 0; top: calc(229 * var(--p)); width: calc(170 * var(--p)); height: calc(272 * var(--p)); }
+
+@media (hover: hover) {
+  .hero__name:hover { -webkit-text-stroke-color: var(--ink); }
+}
+/* entrata: il quadratino (--from) si apre nel riquadro. Bordo e contenuto hanno la stessa curva, così combaciano */
+.portrait__me {
+  --from: calc(365 * var(--p) - var(--s) / 2) calc(574.5 * var(--p) - var(--s) / 2) calc(321 * var(--p) - var(--s) / 2) calc(225.5 * var(--p) - var(--s) / 2);
+  --to: 0px;
+}
+.portrait__head { /* lo stesso ritaglio di .portrait__me, visto dal suo angolo */
+  --from: calc(136 * var(--p) - var(--s) / 2) calc(-55.5 * var(--p) - var(--s) / 2) calc(136 * var(--p) - var(--s) / 2) calc(225.5 * var(--p) - var(--s) / 2);
+  --to: calc(-229 * var(--p)) calc(-630 * var(--p)) calc(-185 * var(--p)) 0px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero__name { transition: -webkit-text-stroke-color 0.15s; }
+  .hero[data-step="open"] .hero__name::after,
+  .portrait__face::after { animation: open-box 0.8s var(--at, 0s) cubic-bezier(0.7, 0, 0.15, 1) backwards; }
+  .hero__letters,
+  .portrait img { animation: open-clip 0.8s var(--at, 0s) cubic-bezier(0.7, 0, 0.15, 1) backwards; }
+  .hero .band { animation-delay: 0.65s; }
+
+  /* finché si scrive il saluto non c'è altro; poi i due quadratini lampeggiano: una volta, o finché manca la foto */
+  .hero:not([data-step="open"]) :is(.hero__name, .hero__letters, .portrait, .portrait *, .band) { visibility: hidden; animation: none; }
+  .hero[data-step="ready"] :is(.hero__name, .portrait__face)::after { --hs: var(--s); inset: var(--from); visibility: visible; animation: blink 0.25s steps(1), blink 0.8s 0.6s steps(1) infinite; }
+  /* Prova generale nel colore del fondo, mentre il cursore è fermo: la prima volta la scheda grafica impiega più di
+     un decimo di secondo a preparare il tratteggio in movimento, e lo perderebbe proprio all'apertura. */
+  .hero[data-step="caret"] .hero__name::after { --ink: var(--bg); --cyan: var(--bg); visibility: visible; animation: open-box 0.2s; }
+}
+@keyframes open-box { from { --hs: var(--s); inset: var(--from); } }
+@keyframes open-clip { from { clip-path: inset(var(--from)); } to { clip-path: inset(var(--to)); } }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* telefoni e tablet in verticale: testo sopra, foto sotto */
+@media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
+  .hero {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    padding: calc(var(--top) + 26px + 3svh) 0 calc(var(--bot) + 8px);
+  }
+  .hero__text { position: static; }
+  .hero__title {
+    --f: calc((100vw - 2 * var(--pad)) / 4.95); /* GABRIELE a tutta larghezza */
+    grid-template: auto auto 1.0625em / auto; /* riga del nome fissa: con l'alias, più piccolo, la fascia non si muove */
+    align-items: end;
+    margin: 0 var(--pad) 12px;
+    font-size: var(--f);
+  }
+  .hero__hi { margin: 0; padding: 0; font-size: 0.36em; line-height: 1.2; }
+  .hero__im { margin-left: -0.055em; } /* I’M in linea con HI THERE, come nel Figma */
+  .hero__name { justify-self: start; }
+  .hero__name[data-long="true"] { font-size: 0.66em; }
+  .hero .band { width: auto; margin-right: var(--pad); padding: 9px 12px 9px var(--pad); font-size: 4.55vw; line-height: 1.25; text-align: left; white-space: normal; text-wrap: balance; }
+  /* la foto prende lo spazio che resta sotto il testo */
+  .hero__stage { position: relative; container-type: size; }
+  .hero .portrait { --p: min(100cqh / 686, 100cqw / 540); }
+}
+
+/* ───────── profilo ───────── */
+.about { display: grid; grid-template-columns: 7fr 4fr; gap: clamp(2rem, 6vw, 7rem); align-items: center; margin-right: calc(-1 * var(--pad)); }
+.about__text { display: grid; gap: 1.5rem; }
+.about__text p { max-width: 58ch; color: var(--ink-2); }
+.about__text .about__lead { max-width: 34ch; color: var(--ink); font-size: clamp(1.375rem, 1.9vw, 2.25rem); line-height: 1.32; }
+.about__text .about__place { color: var(--cyan); }
+.about__photo { position: relative; container-type: inline-size; aspect-ratio: 540 / 686; overflow-x: clip; }
+.about .portrait { --p: calc(100cqw / 540); --s: 12px; --at: 0.35s; }
+
+.skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3rem 2.5rem; margin-top: clamp(4rem, 12vh, 7.5rem); }
+.skill { padding: 1.25rem 0 1.5rem; border-top: 2px solid var(--ink); }
+.skill h2 { margin-bottom: 0.75rem; font-size: 1.5rem; line-height: 1.2; }
+.skill li { color: var(--ink-2); }
+
+.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem; margin-top: clamp(4rem, 12vh, 7.5rem); }
+.contact__mail { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 2rem; padding-block: 0.45em; padding-right: 0.6em; font-size: clamp(1.75rem, 3.2vw, 3.75rem); }
+.contact__address { font-size: 0.5em; text-transform: none; }
+.contact__link { padding: 0.6rem 0.9rem; font-size: 1.25rem; }
+@media (hover: hover) {
+  .contact__mail:hover { background: var(--ink); }
+}
+
+/* ───────── esperienze, formazione ───────── */
+.row { --in: 1.25rem; display: grid; grid-template-columns: 3fr 5fr 5fr; gap: 0.75rem 2rem; margin-inline: calc(-1 * var(--in)); padding: 2rem var(--in); }
+.row::before { content: ""; position: absolute; inset: 0 var(--in) auto; height: 1px; background: var(--hair); }
+.row__date { color: var(--ink-2); }
+.row__date.is-now span { margin-left: -0.4em; padding: 0.15em 0.4em; background: var(--cyan); color: var(--bg); }
+.row__title { font-size: clamp(1.375rem, 1.67vw, 2rem); line-height: 1.2; margin-top: -0.15em; }
+.row__org { margin-top: 0.4rem; color: var(--ink-2); }
+.row__list { display: grid; align-content: start; gap: 0.25rem; }
+
+/* ───────── progetti ───────── */
+.work + .work { margin-top: clamp(4rem, 12vh, 7.5rem); }
+.work__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem 2rem; align-items: start; }
+.tile { --out: 0.75rem; }
+.tile img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+.tile__text { padding-top: 1rem; }
+.tile h3 { font-size: 1.5rem; line-height: 1.25; }
+.tile p { margin-top: 0.4rem; color: var(--ink-2); text-wrap: balance; }
+.tile__link::before { content: ""; position: absolute; inset: 0; z-index: 1; }
+.tile .tile__meta { font-size: 1rem; }
+
+/* SiegeCore apre la sezione a tutta larghezza */
+.work--game .tile:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: start; }
+.work--game .tile:first-child .tile__text { padding-top: 0; }
+.work--game .tile:first-child h3 { margin-top: -0.19em; font-size: clamp(1.75rem, 2.5vw, 3rem); line-height: 1.1; } /* la cima delle lettere, non della riga, a filo dell'immagine */
+/* grafica: immagini alte uguali, larghe in proporzione (--r = larghezza / altezza, da profile.js) */
+.work--graphic .work__grid { display: flex; column-gap: clamp(3rem, 8vw, 8rem); }
+.work--graphic .tile { flex: var(--r) 1 0; }
+.work--graphic .tile img { aspect-ratio: var(--r); }
+.work--website .tile img { aspect-ratio: 16 / 10; }
+
+/* ───────── vettorizzazione ─────────
+   Galleria a righe: immagini alte uguali, larghe in proporzione (--r). --h è l'altezza minima di
+   una riga, in % della larghezza: decide quante immagini ci stanno prima di andare a capo. */
+.vectors { --h: 17%; display: flex; flex-wrap: wrap; gap: 2.5rem 2rem; }
+.vector { --out: 0.75rem; flex: var(--r) 1 calc(var(--r) * var(--h)); min-width: 0; }
+.vector img { width: 100%; aspect-ratio: var(--r); object-fit: cover; }
+.vector--light img { background: #fff; filter: brightness(0.945); } /* foglio bianco portato a --ink (#f1f1f1) */
+.vector figcaption { margin-top: 0.75rem; color: var(--ink-2); text-wrap: balance; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; counter-reset: step; }
+.steps li { counter-increment: step; padding-top: 1.25rem; border-top: 2px solid var(--ink); }
+.steps h3 { margin-bottom: 0.5rem; font-size: 1.5rem; line-height: 1.2; }
+.steps h3::before { content: counter(step) " "; color: var(--cyan); }
+.steps p { color: var(--ink-2); }
+
+@media (max-width: 1100px) {
+  .row { grid-template-columns: 1fr 2fr; }
+  .row__list { grid-column: 2; }
+  .skills { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  body { font-size: 1.0625rem; }
+  .about { grid-template-columns: 1fr; }
+  .about__text { margin-right: var(--pad); }
+  .about__photo { margin-left: auto; width: 82%; }
+  .row { --in: 1rem; grid-template-columns: 1fr; padding-block: 1.5rem; }
+  .row__list { grid-column: 1; }
+  .skills { gap: 2.5rem 1.5rem; }
+  .contact__mail { flex-basis: 100%; }
+  .contact__link { margin-left: -0.9rem; }
+  .work__grid,
+  .steps { grid-template-columns: 1fr; }
+  .work--game .tile:first-child { grid-template-columns: 1fr; gap: 1.375rem; }
+  .work--graphic .work__grid { flex-direction: column; }
+  .vectors { --h: 42%; gap: 1.75rem 1.25rem; }
+}
