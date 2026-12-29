@@ -15,7 +15,7 @@ Lo stile è la hero disegnata da Gabriele in Figma, portata in codice ed estesa 
 
 ```
 src/
-  main.jsx                # MOVED = vecchi indirizzi (#/profilo, #/stats, #/projects/siegecore…) portati a quelli di oggi
+  main.jsx                # MOVED = vecchi indirizzi (#/profilo, #/stats, #/projects/siegecore…) portati a quelli di oggi; la home sta senza #
   App.jsx                 # la home, sezione per sezione; PAGES = le due pagine a parte
   data/profile.js         # TUTTI i contenuti (identity, heroRole, contacts, skills, bio, experiences, education, projects, vectorWorks)
   components/
