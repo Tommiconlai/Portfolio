@@ -63,7 +63,7 @@ function useReveal(page) {
 // vuota, prima di React. Se la memoria è bloccata si riparte dalla sezione, come da un link.
 function savedY() {
   if (performance.getEntriesByType("navigation")[0]?.type === "navigate") return null;
-  try { return sessionStorage.getItem("scrollY"); } catch { return null; }
+  try { return sessionStorage.getItem(location.pathname); } catch { return null; }
 }
 
 // Arrivo da un link diretto o da un'altra pagina: si parte dalla sezione dell'indirizzo, altrimenti dall'alto.
@@ -71,7 +71,7 @@ function savedY() {
 function useArrival(page) {
   const shown = useRef(page);
   useEffect(() => {
-    const leave = () => sessionStorage.setItem("scrollY", window.scrollY);
+    const leave = () => sessionStorage.setItem(location.pathname, window.scrollY);
     window.addEventListener("pagehide", leave);
     return () => window.removeEventListener("pagehide", leave);
   }, []);
@@ -124,6 +124,7 @@ function Rail({ side, current }) {
 // Griglia, cornice e menu restano fermi, scorre solo <main>.
 export default function Layout({ page, children }) {
   const current = useCurrent(page);
+  const home = page ? "/" : ""; // da una pagina a parte, le sezioni stanno nella home
   usePointer();
   useReveal(page);
   useArrival(page);
@@ -135,8 +136,8 @@ export default function Layout({ page, children }) {
       <nav className="nav" aria-label="Sezioni">
         {SECTIONS.map((s, i) => (
           <Fragment key={s.id}>
-            {i === 2 && <a className="nav__home" href="#home" aria-label="Home" aria-current={current === "home"}><i className="trio" /></a>}
-            <a className="nav__link pick" href={`#${s.id}`} aria-current={current === s.id}>{s.label}</a>
+            {i === 2 && <a className="nav__home" href={home || "#home"} aria-label="Home" aria-current={current === "home"}><i className="trio" /></a>}
+            <a className="nav__link pick" href={`${home}#${s.id}`} aria-current={current === s.id}>{s.label}</a>
           </Fragment>
         ))}
       </nav>
@@ -149,7 +150,7 @@ export default function Layout({ page, children }) {
       <Rail side="top" current={current} />
       <Rail side="bottom" current={current} />
       {/* doppione del Home nel menu: comodo col mouse, nascosto a tastiera e screen reader */}
-      <a className="mark" href="#home" tabIndex={-1} aria-hidden="true" aria-current={current === "home"}><i className="trio" /></a>
+      <a className="mark" href={home || "#home"} tabIndex={-1} aria-hidden="true" aria-current={current === "home"}><i className="trio" /></a>
       <i className="cursor" aria-hidden="true" />
     </>
   );

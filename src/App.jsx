@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { openPage, subscribe } from './address';
 import Layout from './components/Layout';
 import Hero from './pages/Hero';
 import Profilo from './pages/Profilo';
@@ -7,18 +8,11 @@ import Progetti from './pages/Progetti';
 import Contatti from './pages/Contatti';
 import SiegeCore from './pages/SiegeCore';
 import VectorPage from './pages/VectorPage';
+import { pages } from './data/pages';
 import { experiences, education } from './data/profile';
 
 // Le due pagine a parte. Ogni altro indirizzo è la home, con la sua sezione (#progetti).
-const PAGES = { '#/progetti/siegecore': SiegeCore, '#/progetti/vector': VectorPage };
-
-// popstate, non hashchange: arriva prima che il browser rimetta lo scorrimento. Così, tornando
-// indietro, la home è già ridisegnata e si ritrova il punto esatto da cui si era partiti.
-const subscribe = (onChange) => {
-  window.addEventListener('popstate', onChange);
-  return () => window.removeEventListener('popstate', onChange);
-};
-const openPage = () => (location.hash in PAGES ? location.hash : null);
+const PAGES = { '/progetti/siegecore': SiegeCore, '/progetti/vector': VectorPage };
 
 function App() {
   const page = useSyncExternalStore(subscribe, openPage);
@@ -26,6 +20,7 @@ function App() {
 
   return (
     <Layout page={page}>
+      <title>{pages[page]?.title ?? 'Gabriele Tomasso — Developer & Designer'}</title>
       {Page ? <Page /> : (
         <>
           {/* il profilo sta dentro la hero: la foto è una sola e li accompagna tutti e due */}

@@ -1,10 +1,6 @@
 import PageHead from "../components/PageHead";
 import { projects } from "../data/profile";
 
-// Aprendo una pagina si toglie #sezione dall'indirizzo della home: altrimenti, con «indietro», Chrome
-// torna all'inizio della sezione e non alla scheda da cui si era partiti.
-const forgetSection = () => history.replaceState(null, "", location.pathname);
-
 // Il link sta sul titolo e si allarga a tutta la scheda dal CSS (.tile__link::before).
 // Senza link la scheda mostra il lavoro e basta.
 function Tile({ project: p }) {
@@ -20,7 +16,7 @@ function Tile({ project: p }) {
               {p.title}<span className="sr-only"> (si apre in una nuova scheda)</span>
             </a>
           ) : (
-            <a className="tile__link" href={p.link} onClick={forgetSection}>{p.title}</a>
+            <a className="tile__link" href={p.link}>{p.title}</a>
           )}
         </h4>
         <p>{p.desc}</p>

@@ -15,12 +15,13 @@ Lo stile è la hero disegnata da Gabriele in Figma, portata in codice ed estesa 
 
 ```
 src/
-  main.jsx                # MOVED = vecchi indirizzi (#/profilo, #/stats, #/projects/siegecore…) portati a quelli di oggi; la home sta senza #
+  address.js              # indirizzi: i vecchi (#/profilo, #/stats, #/projects/siegecore…) portati a quelli di oggi; home ↔ pagine a parte senza ricaricare
   App.jsx                 # la home, sezione per sezione; PAGES = le due pagine a parte
-  data/profile.js         # TUTTI i contenuti (identity, heroRole, contacts, skills, bio, experiences, education, projects, vectorWorks)
+  data/pages.js           # pagine a parte: indirizzo, titolo e anteprima del link. Le legge anche vite.config.js
+  data/profile.js         # TUTTI gli altri contenuti (identity, heroRole, contacts, skills, bio, experiences, education, projects, vectorWorks)
   components/
     Layout.jsx            # griglia di +, cornice, menu, cursore; sezione accesa, entrate dei titoli, punto di arrivo (useArrival)
-    PageHead.jsx          # titolo a contorno nel riquadro + fascia; con description è una pagina a parte (h1, <title>, <meta>)
+    PageHead.jsx          # titolo a contorno nel riquadro + fascia; con page è una pagina a parte (h1)
     Portrait.jsx          # foto sdraiata a tre livelli, una sola per hero e profilo
     RotationDemo.jsx      # demo interattiva SiegeCore
   pages/
@@ -29,8 +30,8 @@ src/
     Percorso.jsx          # #esperienze e #formazione (stesso elenco, dati diversi)
     Progetti.jsx          # #progetti    Game, Graphic, Website
     Contatti.jsx          # #contatti    fascia Contattami, GitHub, LinkedIn
-    SiegeCore.jsx         # #/progetti/siegecore   pagina a parte
-    VectorPage.jsx        # #/progetti/vector      pagina a parte
+    SiegeCore.jsx         # /progetti/siegecore    pagina a parte
+    VectorPage.jsx        # /progetti/vector       pagina a parte
   styles/
     base.css              # token, griglia, cornice, menu, .sel/.pick, .band, impaginazione comune
     pages.css             # hero, profilo, elenchi, progetti, vettorizzazione, contatti
@@ -45,10 +46,12 @@ src/
 ## Come ci si muove nel sito
 
 - **Sezioni**: sono ancore (`#progetti`), scorre il browser; `scroll-padding` le ferma sotto la cornice. Per aggiungerne una basta un `id`; per metterla anche nel menu, una riga in `SECTIONS` (`Layout.jsx`).
-- **Pagine a parte**: una riga in `PAGES` (`App.jsx`) e la `description` in `PageHead`. Si ascolta `popstate`, non `hashchange`: arriva prima che il browser rimetta lo scorrimento.
-- **«Indietro» riporta al punto esatto**, e lo fa il browser. Due accorgimenti da non togliere: `forgetSection` (`Progetti.jsx`), perché con `#progetti` nell'indirizzo Chrome torna all'inizio della sezione; e lo scorrimento morbido spento per due fotogrammi (`useArrival`), altrimenti il ritorno è una corsa dall'alto.
+- **Pagine a parte**: una voce in `data/pages.js`, una riga in `PAGES` (`App.jsx`), `page` in `PageHead` e l'immagine 1200×630 in `public/`.
+- **File per GitHub Pages**: risponde solo con file che esistono, quindi la build ne crea uno per pagina (`progetti/siegecore.html`, visibile anche senza `.html`) più `404.html`, che è la home: indirizzi sbagliati o con la barra finale passano da lì e li sistema `tidy` (`address.js`). Lo fa `pageFiles` in `vite.config.js`; se `index.html` perde un meta che le serve, la build si ferma.
+- **Link interni**: un `<a href>` normale. `address.js` intercetta il clic e cambia pagina senza ricaricare; con Ctrl o in una nuova scheda si apre il file vero.
+- **«Indietro» riporta al punto esatto**, e lo fa il browser. Tre accorgimenti da non togliere: ascoltare `popstate`, che arriva prima che il browser rimetta lo scorrimento; togliere `#sezione` dall'indirizzo che si lascia (`address.js`), perché con `#progetti` Chrome torna all'inizio della sezione; e lo scorrimento morbido spento per due fotogrammi (`useArrival`), altrimenti il ritorno è una corsa dall'alto.
 - **Ricarica**: il punto lo rimette `savedY`, perché il browser ci prova quando React non ha ancora disegnato.
-- Dopo aver toccato queste parti provare: scheda e indietro, menu da una pagina a parte, ricarica a metà pagina.
+- Dopo aver toccato queste parti provare: scheda e indietro, menu da una pagina a parte, ricarica a metà pagina, un vecchio link (`/#/progetti/siegecore`).
 
 ## Da sapere prima di toccare il CSS
 
@@ -61,17 +64,17 @@ src/
 - **Prova generale** (`data-step="caret"`): il riquadro del nome si anima una volta nel colore del fondo. Non toglierla: alla prima visita la scheda grafica impiega circa 0,15 s a preparare il tratteggio, e senza la prova l'apertura scatta.
 - **Cursore** (`.cursor`): cerchio bianco con `mix-blend-mode: difference`, solo con mouse o trackpad. La freccia di sistema è nascosta, quindi ciò che si clicca deve essere un `<a>` o un `<button>`: è lì che il cerchio si allarga.
 - **Intensità dei `+`**: `opacity: 0.3` su `.grid::before, .grid::after`, sopra a un tratto già al 20%.
-- **Galleria di `#/progetti/vector`**: per aggiungere un lavoro basta una riga in `vectorWorks` (`profile.js`) con `ratio` giusto; l'impaginazione si adatta. Usare immagini, non SVG: i vettoriali dei clienti non vanno resi scaricabili.
+- **Galleria di `/progetti/vector`**: per aggiungere un lavoro basta una riga in `vectorWorks` (`profile.js`) con `ratio` giusto; l'impaginazione si adatta. Usare immagini, non SVG: i vettoriali dei clienti non vanno resi scaricabili.
 - **Copertura della cornice in due strisce** (`.grid--top`, `.grid--bottom`): con un solo elemento a tutto schermo e `clip-path`, Chrome a fine animazione perdeva il ritaglio e copriva la pagina. Non riunirle.
 - **Inter 3.19 statica, non Google Fonts**: la versione variabile ha i contorni sovrapposti e, a solo tratto, A e R mostrano le linee interne.
 - **La griglia si ferma sotto al testo** (`.page :is(p, h2, …)` ha il fondo pieno): senza, i + accesi dal mouse passano dietro alle parole.
 - **La foto è allargata di circa il 14%** in orizzontale come nel Figma: è voluto.
-- Se la hero cambia, rifare `assets/sites/portfolio.webp` e `public/og-image.png` (1200×630, l'anteprima quando si condivide il link).
+- Se la hero cambia, rifare `assets/sites/portfolio.webp` e `public/og-image.png` (1200×630, l'anteprima quando si condivide il link). Le pagine a parte hanno le loro, con titolo, fascia e un'immagine della pagina: `og-siegecore.png` e `og-vector.png`.
 
 ## Convenzioni
 
-- Contenuti solo in `data/profile.js`, pagine = layout.
-- Meta/SEO: la home usa quelli di `index.html` (OG + Twitter card); le due pagine a parte scrivono i propri `<title>`/`<meta>`, che React 19 porta in `<head>`.
+- Contenuti solo in `data/`, pagine = layout.
+- Meta/SEO: la home usa quelli di `index.html` (OG + Twitter card); le due pagine a parte quelli di `data/pages.js`, scritti nel loro `.html` dalla build, perché chi fa l'anteprima di un link non esegue JavaScript. Navigando cambia solo il `<title>` (`App.jsx`).
 - Niente CV in PDF: il portfolio fa da CV. Niente sell sheet di SiegeCore: avrebbe lo stesso contenuto della pagina.
 - TODO reali marcati `// TODO [INPUT GABRIELE]` o `// TODO(gabriele):` — mai inventare quei contenuti.
 - Commit in inglese, convenzionali.

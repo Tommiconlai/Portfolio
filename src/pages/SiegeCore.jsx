@@ -55,13 +55,7 @@ const GALLERY = [
 function SiegeCore() {
     return (
         <div className="page">
-            <PageHead
-                title="SiegeCore"
-                band="Il danno non uccide. Disorienta."
-                description="SiegeCore: gioco da tavolo strategico in cui la salute di un'unità è il suo orientamento. Case study di game design, identità visiva e iconografia di Gabriele Tomasso."
-            />
-            <meta property="og:title" content="SiegeCore — Il danno non uccide. Disorienta." />
-            <meta property="og:description" content="Gioco da tavolo strategico 2–4 giocatori: ogni danno ruota la carta di 90° cambiando le sue mosse. Case study di game e graphic design." />
+            <PageHead page title="SiegeCore" band="Il danno non uccide. Disorienta." />
 
             {/* ───────── INTRO + DEMO ───────── */}
             <section className="siege-intro">

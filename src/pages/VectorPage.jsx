@@ -10,13 +10,7 @@ const STEPS = [
 function VectorPage() {
   return (
     <div className="page">
-      <PageHead
-        title="Vettorizzazione Loghi"
-        band="Adobe Illustrator"
-        description="Vettorizzazione e ridisegno di loghi per aziende e organizzazioni. Lavori realizzati in Adobe Illustrator da Gabriele Tomasso."
-      />
-      <meta property="og:title" content="Vettorizzazione Loghi — Gabriele Tomasso" />
-      <meta property="og:description" content="Vettorizzazione e ridisegno di loghi per aziende e organizzazioni in Adobe Illustrator." />
+      <PageHead page title="Vettorizzazione Loghi" band="Adobe Illustrator" />
 
       <p className="lead">
         Ridisegno e vettorizzazione di loghi per aziende e organizzazioni,
