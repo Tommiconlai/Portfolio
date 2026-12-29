@@ -1,19 +1,24 @@
 /* ====================================================================
-   Hero, Profilo, Esperienze/Formazione, Progetti, Vettorizzazione.
+   Hero, Profilo, Esperienze/Formazione, Progetti, Vettorizzazione, Contatti.
    ==================================================================== */
 
 /* ───────── hero ─────────
    --u = 1px del Figma. Le misure qui sotto sono quelle del file, moltiplicate per --u:
-   la composizione scala intera con la finestra, legata al centro verticale. */
+   la composizione scala intera con la finestra, legata al centro verticale.
+   .hero contiene anche il profilo: la foto è una sola e resta ferma finché scorrono tutti e due. */
 .hero {
   --u: min(100vw / 1920, 100svh / 900);
   --p: var(--u);
   --s: max(10px, 16 * var(--u)); /* lato del quadratino da cui si aprono nome e foto */
   position: relative;
-  height: 100svh;
+  display: grid;
+  grid-template: 100svh auto / 100%;
   overflow-x: clip;
 }
-.hero__text { position: absolute; left: 0; top: calc(50% - 121 * var(--u)); }
+.hero__screen { display: contents; }
+.hero__text { position: absolute; left: 0; top: calc(50svh - 121 * var(--u)); }
+.hero__stage { position: sticky; top: 0; grid-area: 1 / 1 / 3; height: 100svh; pointer-events: none; }
+.hero > .page { grid-area: 2 / 1; padding-right: calc(592 * var(--u)); } /* 532 di foto + 60 d'aria */
 .hero__title {
   display: grid;
   grid-template-columns: auto auto;
@@ -61,7 +66,7 @@
   background: var(--cyan);
 }
 /* la fascia finisce sul lato destro del riquadro del nome (x = 974) */
-.hero .band {
+.hero__text .band {
   position: relative;
   width: calc(974 * var(--u));
   margin: 0;
@@ -118,13 +123,13 @@
   .hero__name { transition: -webkit-text-stroke-color 0.15s; }
   .hero__gamer { transition: clip-path 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s; }
   .hero[data-step="open"] .hero__name::after,
-  .portrait__face::after { animation: open-box 0.8s var(--at, 0s) cubic-bezier(0.7, 0, 0.15, 1) backwards; }
+  .portrait__face::after { animation: open-box 0.8s cubic-bezier(0.7, 0, 0.15, 1) backwards; }
   .hero__letters,
-  .portrait img { animation: open-clip 0.8s var(--at, 0s) cubic-bezier(0.7, 0, 0.15, 1) backwards; }
-  .hero .band { animation-delay: 0.65s; }
+  .portrait img { animation: open-clip 0.8s cubic-bezier(0.7, 0, 0.15, 1) backwards; }
+  .hero__text .band { animation-delay: 0.65s; }
 
   /* finché si scrive il saluto non c'è altro; poi i due quadratini lampeggiano: una volta, o finché manca la foto */
-  .hero:not([data-step="open"]) :is(.hero__name, .hero__letters, .portrait, .portrait *, .band) { visibility: hidden; animation: none; }
+  .hero:not([data-step="open"]) :is(.hero__name, .hero__letters, .portrait, .portrait *, .hero__text .band) { visibility: hidden; animation: none; }
   .hero[data-step="ready"] :is(.hero__name, .portrait__face)::after { --hs: var(--s); inset: var(--from); visibility: visible; animation: blink 0.25s steps(1), blink 0.8s 0.6s steps(1) infinite; }
   /* Prova generale nel colore del fondo, mentre il cursore è fermo: la prima volta la scheda grafica impiega più di
      un decimo di secondo a preparare il tratteggio in movimento, e lo perderebbe proprio all'apertura. */
@@ -136,11 +141,14 @@
 
 /* telefoni e tablet in verticale: testo sopra, foto sotto */
 @media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
-  .hero {
+  .hero { display: block; }
+  .hero__screen {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
+    height: 100svh;
     padding: calc(var(--top) + 26px + 3svh) 0 calc(var(--bot) + 8px);
   }
+  .hero > .page { padding-right: var(--pad); }
   .hero__text { position: static; }
   .hero__title {
     --f: calc((100vw - 2 * var(--pad)) / 4.95); /* GABRIELE a tutta larghezza */
@@ -153,28 +161,25 @@
   .hero__im { margin-left: -0.055em; } /* I’M in linea con HI THERE, come nel Figma */
   .hero__name { justify-self: start; }
   .hero__name[data-long="true"] { font-size: 0.66em; }
-  .hero .band { width: auto; margin-right: var(--pad); padding: 9px 12px 9px var(--pad); font-size: 4.55vw; line-height: 1.25; text-align: left; white-space: normal; text-wrap: balance; }
+  .hero__text .band { width: auto; margin-right: var(--pad); padding: 9px 12px 9px var(--pad); font-size: 4.55vw; line-height: 1.25; text-align: left; white-space: normal; text-wrap: balance; }
   .hero__gamer { position: static; display: inline-block; padding: 0 0.35em; border: 0; } /* nel testo, col posto già riservato: la fascia non si muove */
   /* la foto prende lo spazio che resta sotto il testo */
-  .hero__stage { position: relative; container-type: size; }
+  .hero__stage { position: relative; grid-area: auto; height: auto; container-type: size; }
   .hero .portrait { --p: min(100cqh / 686, 100cqw / 540); }
 }
 
 /* ───────── profilo ───────── */
-.about { display: grid; grid-template-columns: 7fr 4fr; gap: clamp(2rem, 6vw, 7rem); align-items: center; margin-right: calc(-1 * var(--pad)); }
-.about__text { display: grid; gap: 1.5rem; }
-.about__text p { max-width: 58ch; color: var(--ink-2); }
-.about__text .about__lead { max-width: 34ch; color: var(--ink); font-size: clamp(1.375rem, 1.9vw, 2.25rem); line-height: 1.32; }
-.about__text .about__place { color: var(--cyan); }
-.about__photo { position: relative; container-type: inline-size; aspect-ratio: 540 / 686; overflow-x: clip; }
-.about .portrait { --p: calc(100cqw / 540); --s: 12px; --at: 0.35s; }
+.about { display: grid; gap: 1.5rem; }
+.about p { max-width: 58ch; color: var(--ink-2); }
+.about .about__lead { max-width: 34ch; color: var(--ink); font-size: clamp(1.375rem, 1.9vw, 2.25rem); line-height: 1.32; }
+.about .about__place { color: var(--cyan); }
 
-.skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3rem 2.5rem; margin-top: clamp(4rem, 12vh, 7.5rem); }
+.skills { display: grid; grid-template-columns: repeat(4, minmax(max-content, 1fr)); gap: 3rem 2.5rem; margin-top: clamp(4rem, 12vh, 7.5rem); }
 .skill { padding: 1.25rem 0 1.5rem; border-top: 2px solid var(--ink); }
-.skill h2 { margin-bottom: 0.75rem; font-size: 1.5rem; line-height: 1.2; }
+.skill h3 { margin-bottom: 0.75rem; font-size: 1.5rem; line-height: 1.2; }
 .skill li { color: var(--ink-2); }
 
-.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem; margin-top: clamp(4rem, 12vh, 7.5rem); }
+.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem; }
 .contact__mail { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 2rem; padding-block: 0.45em; padding-right: 0.6em; font-size: clamp(1.75rem, 3.2vw, 3.75rem); }
 .contact__address { font-size: 0.5em; text-transform: none; }
 .contact__link { padding: 0.6rem 0.9rem; font-size: 1.25rem; }
@@ -197,7 +202,7 @@
 .tile { --out: 0.75rem; }
 .tile img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
 .tile__text { padding-top: 1rem; }
-.tile h3 { font-size: 1.5rem; line-height: 1.25; }
+.tile h4 { font-size: 1.5rem; line-height: 1.25; }
 .tile p { margin-top: 0.4rem; color: var(--ink-2); text-wrap: balance; }
 .tile__link::before { content: ""; position: absolute; inset: 0; z-index: 1; }
 .tile .tile__meta { font-size: 1rem; }
@@ -205,7 +210,7 @@
 /* SiegeCore apre la sezione a tutta larghezza */
 .work--game .tile:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: start; }
 .work--game .tile:first-child .tile__text { padding-top: 0; }
-.work--game .tile:first-child h3 { margin-top: -0.19em; font-size: clamp(1.75rem, 2.5vw, 3rem); line-height: 1.1; } /* la cima delle lettere, non della riga, a filo dell'immagine */
+.work--game .tile:first-child h4 { margin-top: -0.19em; font-size: clamp(1.75rem, 2.5vw, 3rem); line-height: 1.1; } /* la cima delle lettere, non della riga, a filo dell'immagine */
 /* grafica: immagini alte uguali, larghe in proporzione (--r = larghezza / altezza, da profile.js) */
 .work--graphic .work__grid { display: flex; column-gap: clamp(3rem, 8vw, 8rem); }
 .work--graphic .tile { flex: var(--r) 1 0; }
@@ -233,9 +238,6 @@
 }
 @media (max-width: 760px) {
   body { font-size: 1.0625rem; }
-  .about { grid-template-columns: 1fr; }
-  .about__text { margin-right: var(--pad); }
-  .about__photo { margin-left: auto; width: 82%; }
   .row { --in: 1rem; grid-template-columns: 1fr; padding-block: 1.5rem; }
   .row__list { grid-column: 1; }
   .skills { gap: 2.5rem 1.5rem; }

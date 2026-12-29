@@ -1,11 +1,10 @@
-import { Fragment, useEffect } from "react";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 
-const PAGES = [
-  { to: "/profilo", label: "Profilo" },
-  { to: "/esperienze", label: "Esperienze" },
-  { to: "/formazione", label: "Formazione" },
-  { to: "/progetti", label: "Progetti" },
+const SECTIONS = [
+  { id: "profilo", label: "Profilo" },
+  { id: "esperienze", label: "Esperienze" },
+  { id: "formazione", label: "Formazione" },
+  { id: "progetti", label: "Progetti" },
 ];
 
 // Posizione del puntatore in due variabili CSS: muovono .cursor e accendono i + vicini (.grid::after).
@@ -27,6 +26,75 @@ function usePointer() {
   }, []);
 }
 
+// Sezione che attraversa il centro dello schermo: accende la voce del menu e la pastiglia.
+// #home contiene anche il profilo, quindi vale l'ultima della lista. Le pagine a parte sono progetti.
+function useCurrent(page) {
+  const [current, setCurrent] = useState("home");
+  useEffect(() => {
+    if (page) return;
+    const ids = ["home", ...SECTIONS.map((s) => s.id)];
+    const inside = new Set();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) inside[e.isIntersecting ? "add" : "delete"](e.target.id);
+      setCurrent(ids.findLast((id) => inside.has(id)));
+    }, { rootMargin: "-50% 0px" });
+    ids.forEach((id) => io.observe(document.getElementById(id)));
+    return () => io.disconnect();
+  }, [page]);
+  return page ? "progetti" : current;
+}
+
+// Titolo e fascia entrano quando la testata arriva sullo schermo: fino ad allora il CSS li tiene in pausa.
+function useReveal(page) {
+  useEffect(() => {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.dataset.seen = "";
+        io.unobserve(e.target);
+      }
+    }, { rootMargin: "0px 0px -20%" });
+    document.querySelectorAll(".head, .contact").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [page]);
+}
+
+// Punto annotato all'uscita, per ritrovarlo dopo una ricarica: il browser ci prova da sé, ma a pagina ancora
+// vuota, prima di React. Se la memoria è bloccata si riparte dalla sezione, come da un link.
+function savedY() {
+  if (performance.getEntriesByType("navigation")[0]?.type === "navigate") return null;
+  try { return sessionStorage.getItem("scrollY"); } catch { return null; }
+}
+
+// Arrivo da un link diretto o da un'altra pagina: si parte dalla sezione dell'indirizzo, altrimenti dall'alto.
+// Dopo un «indietro» il punto in cui si era lo rimette il browser; dopo una ricarica, savedY.
+function useArrival(page) {
+  const shown = useRef(page);
+  useEffect(() => {
+    const leave = () => sessionStorage.setItem("scrollY", window.scrollY);
+    window.addEventListener("pagehide", leave);
+    return () => window.removeEventListener("pagehide", leave);
+  }, []);
+  useLayoutEffect(() => {
+    const from = shown.current;
+    shown.current = page;
+    // Niente scorrimento morbido, né qui né nel browser: dopo un «indietro» rimette il punto dopo di noi, a volte solo
+    // quando disegna il primo fotogramma. Perciò lo si riaccende al secondo.
+    const { style } = document.documentElement;
+    style.scrollBehavior = "auto";
+    requestAnimationFrame(() => requestAnimationFrame(() => { style.scrollBehavior = ""; }));
+    const y = from === page ? savedY() : null;
+    if (y !== null) {
+      window.scrollTo(0, y);
+      return;
+    }
+    (document.getElementById(location.hash.slice(1)) ?? document.body).scrollIntoView();
+    if (from === page) return;
+    // Focus: gli screen reader annunciano la pagina nuova e il Tab riparte da lì; tornando alla home, dalla scheda da cui si era partiti.
+    (document.querySelector(`main a[href="${from}"]`) ?? document.querySelector("main")).focus({ preventScroll: true });
+  }, [page]);
+}
+
 // Angolo della tacca: stessa curva del Figma, dip portato da 25.5 a 26px per restare nitido.
 function Corner({ right }) {
   return (
@@ -37,12 +105,12 @@ function Corner({ right }) {
 }
 
 // Linea della cornice. Quella in basso è la stessa capovolta dal CSS.
-// Le 4 pastiglie corrispondono alle 4 pagine: si accende quella aperta.
+// Le 4 pastiglie corrispondono alle 4 sezioni: si accende quella in cui ci si trova.
 function Rail({ side, current }) {
   return (
     <div className={`rail rail--${side}`} aria-hidden="true">
-      {PAGES.map((p, i) => (
-        <i key={p.to} className={i === current ? "pill is-on" : "pill"} />
+      {SECTIONS.map((s) => (
+        <i key={s.id} className={s.id === current ? "pill is-on" : "pill"} />
       ))}
       <i className="rail__line" />
       <Corner />
@@ -53,29 +121,27 @@ function Rail({ side, current }) {
   );
 }
 
-// Shell persistente: griglia, cornice e menu restano fermi, cambia solo <main>.
-export default function Layout() {
-  const { pathname } = useLocation();
-  const current = PAGES.findIndex((p) => pathname.startsWith(p.to));
+// Griglia, cornice e menu restano fermi, scorre solo <main>.
+export default function Layout({ page, children }) {
+  const current = useCurrent(page);
   usePointer();
+  useReveal(page);
+  useArrival(page);
 
   return (
     <>
       <div className="grid" aria-hidden="true" />
 
-      <nav className="nav" aria-label="Pagine">
-        {PAGES.map((p, i) => (
-          <Fragment key={p.to}>
-            {i === 2 && <NavLink className="nav__home" to="/" aria-label="Home"><i className="trio" /></NavLink>}
-            <NavLink className="nav__link pick" to={p.to}>{p.label}</NavLink>
+      <nav className="nav" aria-label="Sezioni">
+        {SECTIONS.map((s, i) => (
+          <Fragment key={s.id}>
+            {i === 2 && <a className="nav__home" href="#home" aria-label="Home" aria-current={current === "home"}><i className="trio" /></a>}
+            <a className="nav__link pick" href={`#${s.id}`} aria-current={current === s.id}>{s.label}</a>
           </Fragment>
         ))}
       </nav>
 
-      {/* key: ogni rotta rimonta e rigioca l'entrata */}
-      <main key={pathname} tabIndex={-1}>
-        <Outlet />
-      </main>
+      <main tabIndex={-1}>{children}</main>
 
       {/* coprono ciò che scorre fuori dalle linee, con la stessa griglia sopra */}
       <div className="grid grid--top" aria-hidden="true" />
@@ -83,7 +149,7 @@ export default function Layout() {
       <Rail side="top" current={current} />
       <Rail side="bottom" current={current} />
       {/* doppione del Home nel menu: comodo col mouse, nascosto a tastiera e screen reader */}
-      <NavLink className="mark" to="/" tabIndex={-1} aria-hidden="true"><i className="trio" /></NavLink>
+      <a className="mark" href="#home" tabIndex={-1} aria-hidden="true" aria-current={current === "home"}><i className="trio" /></a>
       <i className="cursor" aria-hidden="true" />
     </>
   );

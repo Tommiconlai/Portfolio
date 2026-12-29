@@ -1,7 +1,7 @@
 import portrait from "../assets/hero/portrait.webp";
 import portraitHead from "../assets/hero/portrait_head.webp";
 
-// Foto sdraiata che entra dal bordo destro: hero e profilo.
+// Foto sdraiata che entra dal bordo destro.
 // Tre livelli come nel Figma: foto, riquadro sul viso, testa ritagliata sopra il riquadro.
 export default function Portrait() {
   return (

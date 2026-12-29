@@ -1,17 +1,17 @@
 import PageHead from "../components/PageHead";
 
-// Esperienze e Formazione: stessa pagina, dati diversi.
-function Percorso({ title, band, description, items }) {
+// Esperienze e Formazione: stessa sezione, dati diversi.
+function Percorso({ id, title, band, items }) {
   return (
-    <div className="page">
-      <PageHead title={title} band={band} description={description} />
+    <section id={id} className="page">
+      <PageHead title={title} band={band} />
 
       <ol className="rows">
         {items.map((it) => (
           <li key={it.title} className="row pick">
             <p className={it.date === "in corso" ? "row__date is-now" : "row__date"}><span>{it.date}</span></p>
             <div>
-              <h2 className="row__title">{it.title}</h2>
+              <h3 className="row__title">{it.title}</h3>
               {it.org && <p className="row__org">{it.org}</p>}
             </div>
             {it.bullets && (
@@ -22,7 +22,7 @@ function Percorso({ title, band, description, items }) {
           </li>
         ))}
       </ol>
-    </div>
+    </section>
   );
 }
 

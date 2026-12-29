@@ -14,6 +14,9 @@ const BEAT = { caret: 8, hi: 12, im: 24, ready: 29, open: 36 };
 
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Chi arriva più in basso (#profilo) trova la foto subito: si salta alla battuta prima dell'apertura, che la aspetta.
+const firstBeat = () => (calm() ? BEAT.open : ["", "#home"].includes(location.hash) ? 0 : BEAT.open - 1);
+
 // Aprire un riquadro vuoto non ha senso: si aspetta la foto, ma non più di 3 secondi.
 const photoReady = () => Promise.race([
   Promise.allSettled([...document.querySelectorAll(".portrait img")].map((img) => img.decode())),
@@ -21,7 +24,7 @@ const photoReady = () => Promise.race([
 ]);
 
 function useBeat() {
-  const [beat, setBeat] = useState(() => (calm() ? BEAT.open : 0));
+  const [beat, setBeat] = useState(firstBeat);
   useEffect(() => {
     if (beat === BEAT.open) return;
     const id = setTimeout(async () => {
@@ -54,7 +57,8 @@ function Typed({ text, beat }) {
   return <>{typed.slice(0, ok)}<i className="hero__code">{code}</i>{"\u200b"}</>;
 }
 
-function Hero() {
+// children: ciò che scorre accanto alla foto, che su desktop resta ferma.
+function Hero({ children }) {
   const beat = useBeat();
   const step = Object.keys(BEAT).findLast((k) => beat >= BEAT[k]); // l'ultima raggiunta; nessuna all'inizio
   const [alias, setAlias] = useState(false);
@@ -62,37 +66,39 @@ function Hero() {
   const text = useRetype(name);
 
   return (
-    <div className="hero" data-step={step}>
-      <title>Gabriele Tomasso — Portfolio</title>
+    <div id="home" className="hero" data-step={step}>
+      <div className="hero__screen">
+        <div className="hero__text" lang="en">
+          <h1 className="hero__title">
+            <span className="sr-only">{HI}, {IM}</span>
+            <span className="hero__hi" aria-hidden="true">
+              <Typed text={HI} beat={beat - BEAT.hi} />
+              {beat >= BEAT.caret && beat < BEAT.im && <i className="hero__caret" />}
+            </span>
+            <span className="hero__im" aria-hidden="true">
+              <Typed text={IM} beat={beat - BEAT.im} />
+              {beat >= BEAT.im && beat < BEAT.ready && <i className="hero__caret" />}
+            </span>
+            <button
+              type="button"
+              className="hero__name sel"
+              data-long={text !== "" && NAMES[1].startsWith(text)}
+              data-typing={text !== name}
+              aria-label={name}
+              onClick={() => setAlias((a) => !a)}
+            >
+              <span className="hero__letters">{text}{"\u200b"}</span>
+            </button>
+          </h1>
+          <p className="band">
+            {heroRole} <span className="hero__gamer" data-on={alias && text === name}>{aliasRole}</span>
+          </p>
+        </div>
 
-      <div className="hero__text" lang="en">
-        <h1 className="hero__title">
-          <span className="sr-only">{HI}, {IM}</span>
-          <span className="hero__hi" aria-hidden="true">
-            <Typed text={HI} beat={beat - BEAT.hi} />
-            {beat >= BEAT.caret && beat < BEAT.im && <i className="hero__caret" />}
-          </span>
-          <span className="hero__im" aria-hidden="true">
-            <Typed text={IM} beat={beat - BEAT.im} />
-            {beat >= BEAT.im && beat < BEAT.ready && <i className="hero__caret" />}
-          </span>
-          <button
-            type="button"
-            className="hero__name sel"
-            data-long={text !== "" && NAMES[1].startsWith(text)}
-            data-typing={text !== name}
-            aria-label={name}
-            onClick={() => setAlias((a) => !a)}
-          >
-            <span className="hero__letters">{text}{"\u200b"}</span>
-          </button>
-        </h1>
-        <p className="band">
-          {heroRole} <span className="hero__gamer" data-on={alias && text === name}>{aliasRole}</span>
-        </p>
+        <div className="hero__stage"><Portrait /></div>
       </div>
 
-      <div className="hero__stage"><Portrait /></div>
+      {children}
     </div>
   );
 }
