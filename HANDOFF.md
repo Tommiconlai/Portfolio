@@ -5,33 +5,35 @@
 
 ## Progetto
 
-Portfolio personale di **Gabriele "Tommi" Tomasso** (`tommiconlai`): UI/UX designer, developer, game designer. SPA **React 19 + Vite 7** con `HashRouter` (react-router-dom 7), CSS puro, nessuna libreria di animazione o di icone. Contenuti in italiano, hero in inglese.
+Portfolio personale di **Gabriele "Tommi" Tomasso** (`tommiconlai`): UI/UX designer, developer, game designer. **React 19 + Vite 7**, CSS puro, nessuna libreria: né router, né animazioni, né icone. Contenuti in italiano, hero in inglese.
 
-Lo stile è la hero disegnata da Gabriele in Figma, portata in codice ed estesa a tutte le pagine: file [Portfolio TG](https://www.figma.com/design/nMgfSTx3nbJIIU3a4OU5c8/Portfolio-TG?node-id=4066-2324), regole in `DESIGN.md`. Il vecchio game-HUD rosso resta nella storia git, fino a `c707aa9`.
+È **una home a scorrimento verticale** (hero, profilo, esperienze, formazione, progetti, contatti) più **due pagine a parte**: SiegeCore e la vettorizzazione loghi.
+
+Lo stile è la hero disegnata da Gabriele in Figma, portata in codice ed estesa a tutto il sito: file [Portfolio TG](https://www.figma.com/design/nMgfSTx3nbJIIU3a4OU5c8/Portfolio-TG?node-id=4066-2324), regole in `DESIGN.md`. Il vecchio game-HUD rosso resta nella storia git, fino a `c707aa9`.
 
 ## Architettura
 
 ```
 src/
-  App.jsx                 # rotte; MOVED = redirect dai vecchi indirizzi (/stats, /quests, /projects/siegecore…)
+  main.jsx                # MOVED = vecchi indirizzi (#/profilo, #/stats, #/projects/siegecore…) portati a quelli di oggi
+  App.jsx                 # la home, sezione per sezione; PAGES = le due pagine a parte
   data/profile.js         # TUTTI i contenuti (identity, heroRole, contacts, skills, bio, experiences, education, projects, vectorWorks)
   components/
-    Layout.jsx            # shell persistente: griglia di +, cornice, menu nella tacca in basso, cursore; scrive --mx/--my
-    PageHead.jsx          # titolo a contorno nel riquadro + fascia + <title>/<meta>
-    Portrait.jsx          # foto sdraiata a tre livelli: hero e profilo
-    ScrollToTop.jsx       # a ogni cambio pagina: torna in cima e dà il focus a <main>
+    Layout.jsx            # griglia di +, cornice, menu, cursore; sezione accesa, entrate dei titoli, punto di arrivo (useArrival)
+    PageHead.jsx          # titolo a contorno nel riquadro + fascia; con description è una pagina a parte (h1, <title>, <meta>)
+    Portrait.jsx          # foto sdraiata a tre livelli, una sola per hero e profilo
     RotationDemo.jsx      # demo interattiva SiegeCore
   pages/
-    Hero.jsx              # /            entrata a battute (BEAT), nome che si riscrive al click
-    Profilo.jsx           # /profilo     bio, foto, skill, contatti
-    Percorso.jsx          # /esperienze e /formazione (stesso elenco, dati diversi)
-    Progetti.jsx          # /progetti    Game, Graphic, Website
-    SiegeCore.jsx         # /progetti/siegecore
-    VectorPage.jsx        # /progetti/vector
-    NotFound.jsx          # tutto il resto
+    Hero.jsx              # #home        entrata a battute (BEAT), nome che si riscrive al click; contiene Profilo
+    Profilo.jsx           # #profilo     bio e skill
+    Percorso.jsx          # #esperienze e #formazione (stesso elenco, dati diversi)
+    Progetti.jsx          # #progetti    Game, Graphic, Website
+    Contatti.jsx          # #contatti    fascia Contattami, GitHub, LinkedIn
+    SiegeCore.jsx         # #/progetti/siegecore   pagina a parte
+    VectorPage.jsx        # #/progetti/vector      pagina a parte
   styles/
     base.css              # token, griglia, cornice, menu, .sel/.pick, .band, impaginazione comune
-    pages.css             # hero, profilo, elenchi, progetti, vettorizzazione
+    pages.css             # hero, profilo, elenchi, progetti, vettorizzazione, contatti
     siegecore.css         # case study + demo
   assets/
     hero/                 # foto, testa ritagliata e triangoli esportati dal Figma
@@ -40,17 +42,26 @@ src/
     sites/                # screenshot 1280×800 dei siti nella sezione Website
 ```
 
+## Come ci si muove nel sito
+
+- **Sezioni**: sono ancore (`#progetti`), scorre il browser; `scroll-padding` le ferma sotto la cornice. Per aggiungerne una basta un `id`; per metterla anche nel menu, una riga in `SECTIONS` (`Layout.jsx`).
+- **Pagine a parte**: una riga in `PAGES` (`App.jsx`) e la `description` in `PageHead`. Si ascolta `popstate`, non `hashchange`: arriva prima che il browser rimetta lo scorrimento.
+- **«Indietro» riporta al punto esatto**, e lo fa il browser. Due accorgimenti da non togliere: `forgetSection` (`Progetti.jsx`), perché con `#progetti` nell'indirizzo Chrome torna all'inizio della sezione; e lo scorrimento morbido spento per due fotogrammi (`useArrival`), altrimenti il ritorno è una corsa dall'alto.
+- **Ricarica**: il punto lo rimette `savedY`, perché il browser ci prova quando React non ha ancora disegnato.
+- Dopo aver toccato queste parti provare: scheda e indietro, menu da una pagina a parte, ricarica a metà pagina.
+
 ## Da sapere prima di toccare il CSS
 
 - **Hero**: `--u` vale 1px del Figma (1920×1080). Le misure in `pages.css` sono quelle del file moltiplicate per `--u`, quindi la composizione scala intera. Su telefono e tablet verticale il testo va sopra e la foto entra da destra, sotto.
+- **Foto unica**: `.hero` contiene anche il profilo. Su desktop `.hero__stage` è `sticky` e la foto resta ferma mentre scorrono tutti e due; su telefono e tablet verticale sta solo nella hero.
 - **Riquadro di selezione**: `.sel` sempre visibile, `.pick` su hover; con la tastiera diventa a linea piena ciano. `--out` è la distanza dal contenuto.
-- **Entrata della hero**: `BEAT` in `Hero.jsx` è la scaletta, in battute da 50 ms, e finisce in `data-step`; il resto è CSS (`pages.css`, "entrata"). Nome e foto partono da `--from` (il quadratino). Se la foto tarda, i quadratini lampeggiano ad aspettarla, 3 secondi al massimo. Con movimento ridotto si vede subito tutto.
+- **Entrata della hero**: `BEAT` in `Hero.jsx` è la scaletta, in battute da 50 ms, e finisce in `data-step`; il resto è CSS (`pages.css`, "entrata"). Nome e foto partono da `--from` (il quadratino). Se la foto tarda, i quadratini lampeggiano ad aspettarla, 3 secondi al massimo. Con movimento ridotto si vede subito tutto. Chi arriva direttamente a una sezione salta il saluto (`firstBeat`).
 - **Easter egg**: quando il nome diventa l'alias, in fondo alla fascia compare `aliasRole` (`profile.js`). Su desktop la fascia si allunga; su telefono il posto è già riservato nel testo.
 - **Banner** (`graphic/banner.webp`): le cifre del telefono sono segnaposto, non rigenerarlo tale e quale dal PDF.
 - **Prova generale** (`data-step="caret"`): il riquadro del nome si anima una volta nel colore del fondo. Non toglierla: alla prima visita la scheda grafica impiega circa 0,15 s a preparare il tratteggio, e senza la prova l'apertura scatta.
 - **Cursore** (`.cursor`): cerchio bianco con `mix-blend-mode: difference`, solo con mouse o trackpad. La freccia di sistema è nascosta, quindi ciò che si clicca deve essere un `<a>` o un `<button>`: è lì che il cerchio si allarga.
 - **Intensità dei `+`**: `opacity: 0.3` su `.grid::before, .grid::after`, sopra a un tratto già al 20%.
-- **Galleria di `/progetti/vector`**: per aggiungere un lavoro basta una riga in `vectorWorks` (`profile.js`) con `ratio` giusto; l'impaginazione si adatta. Usare immagini, non SVG: i vettoriali dei clienti non vanno resi scaricabili.
+- **Galleria di `#/progetti/vector`**: per aggiungere un lavoro basta una riga in `vectorWorks` (`profile.js`) con `ratio` giusto; l'impaginazione si adatta. Usare immagini, non SVG: i vettoriali dei clienti non vanno resi scaricabili.
 - **Copertura della cornice in due strisce** (`.grid--top`, `.grid--bottom`): con un solo elemento a tutto schermo e `clip-path`, Chrome a fine animazione perdeva il ritaglio e copriva la pagina. Non riunirle.
 - **Inter 3.19 statica, non Google Fonts**: la versione variabile ha i contorni sovrapposti e, a solo tratto, A e R mostrano le linee interne.
 - **La griglia si ferma sotto al testo** (`.page :is(p, h2, …)` ha il fondo pieno): senza, i + accesi dal mouse passano dietro alle parole.
@@ -60,7 +71,7 @@ src/
 ## Convenzioni
 
 - Contenuti solo in `data/profile.js`, pagine = layout.
-- Meta/SEO: React 19 porta in `<head>` i `<title>`/`<meta>` scritti nelle pagine; fallback in `index.html` (OG + Twitter card).
+- Meta/SEO: la home usa quelli di `index.html` (OG + Twitter card); le due pagine a parte scrivono i propri `<title>`/`<meta>`, che React 19 porta in `<head>`.
 - Niente CV in PDF: il portfolio fa da CV. Niente sell sheet di SiegeCore: avrebbe lo stesso contenuto della pagina.
 - TODO reali marcati `// TODO [INPUT GABRIELE]` o `// TODO(gabriele):` — mai inventare quei contenuti.
 - Commit in inglese, convenzionali.
@@ -76,8 +87,8 @@ src/
 ## TODO aperti (INPUT GABRIELE nel codice)
 
 - Foto del playtest per "Processo di design": in arrivo ad aprile 2027.
-- Logo GB: cliente, anno e richiesta, se si vuole una pagina dedicata. Oggi è una scheda senza link in `/progetti`.
-- Nuove foto per il profilo: per ora c'è quella della hero (`<Portrait />` in `Profilo.jsx`).
+- Logo GB: cliente, anno e richiesta, se si vuole una pagina dedicata. Oggi è una scheda senza link in `#progetti`.
+- Nuove foto per il profilo: per ora hero e profilo condividono la stessa (`<Portrait />` in `Hero.jsx`).
 - URL Behance: il profilo non è ancora pronto.
 - In `src/assets` restano senza uso `just_me.jpg`, `me_alias.jpg` e i quattro `Logo-*.png`.
 

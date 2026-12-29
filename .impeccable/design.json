@@ -53,7 +53,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Nome nella hero e titolo di pagina: Inter 500 maiuscolo, solo contorno ciano."
+        "purpose": "Nome nella hero e titolo di sezione: Inter 500 maiuscolo, solo contorno ciano."
       },
       "headline": {
         "displayName": "Headline",
@@ -150,7 +150,7 @@
   ],
   "narrative": {
     "northStar": "La tavola di lavoro",
-    "overview": "Il sito è un file di design aperto: il fondo è la griglia della tavola, il titolo è un oggetto selezionato con le sue maniglie, l'elemento sotto il mouse riceve lo stesso riquadro. La fonte è la hero disegnata da Gabriele in Figma; le altre pagine usano solo gli elementi già presenti lì.",
+    "overview": "Il sito è un file di design aperto: il fondo è la griglia della tavola, il titolo è un oggetto selezionato con le sue maniglie, l'elemento sotto il mouse riceve lo stesso riquadro. La fonte è la hero disegnata da Gabriele in Figma; il resto del sito, una home a scorrimento più due pagine progetto, usa solo gli elementi già presenti lì.",
     "keyCharacteristics": [
       "Fondo quasi nero #111, un solo tono chiaro #F1F1F1, un solo colore: il ciano #6AE4E4.",
       "Griglia di + ogni 63px, appena visibile; quelli vicini al mouse si accendono in ciano.",
@@ -167,7 +167,7 @@
       },
       {
         "name": "Il contorno è per i titoli",
-        "body": "Un solo titolo a contorno per pagina. Sotto i 30px il testo è sempre pieno.",
+        "body": "Un solo titolo a contorno per sezione. Sotto i 30px il testo è sempre pieno.",
         "section": "typography"
       }
     ],

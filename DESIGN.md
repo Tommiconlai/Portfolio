@@ -87,7 +87,7 @@ components:
 
 Il sito è un file di design aperto. Il fondo è la griglia della tavola, il titolo è un oggetto selezionato con le sue maniglie, l'elemento sotto il mouse riceve lo stesso riquadro. Chi guarda vede insieme il lavoro e lo strumento con cui è fatto.
 
-La fonte è la hero disegnata da Gabriele in Figma ("Portfolio TG", 1920×1080): le misure in codice sono quelle del file. Le altre pagine usano solo gli elementi già presenti lì.
+La fonte è la hero disegnata da Gabriele in Figma ("Portfolio TG", 1920×1080): le misure in codice sono quelle del file. Il resto del sito usa solo gli elementi già presenti lì: una home a scorrimento verticale, più due pagine per i progetti da raccontare per esteso.
 
 **Caratteristiche:**
 - Fondo quasi nero `#111`, un solo tono chiaro `#F1F1F1`, un solo colore: il ciano `#6AE4E4`.
@@ -102,7 +102,7 @@ La fonte è la hero disegnata da Gabriele in Figma ("Portfolio TG", 1920×1080):
 Quasi nero, quasi bianco e una sola tinta.
 
 ### Primary
-- **Ciano** (`#6AE4E4`): contorno dei titoli, fasce, maniglie dei riquadri, pagina attiva, bottoni, focus. Sul fondo ha contrasto 12:1, in entrambi i versi.
+- **Ciano** (`#6AE4E4`): contorno dei titoli, fasce, maniglie dei riquadri, voce di menu attiva, bottoni, focus. Sul fondo ha contrasto 12:1, in entrambi i versi.
 
 ### Neutral
 - **Fondo** (`#111111`): tutta la pagina. Non ci sono pannelli più chiari sopra.
@@ -119,14 +119,14 @@ Quasi nero, quasi bianco e una sola tinta.
 **Font unico:** Inter 3.19, pesi 400 e 500, servito dal sito (`src/assets/fonts`). È la versione usata nel Figma; quella variabile di Google Fonts mostra linee interne nei titoli a solo contorno.
 
 ### Hierarchy
-- **Display** (500, solo contorno, maiuscolo): nome nella hero e titolo di ogni pagina. Il tratto è lo 0.0234em, cioè 3px a 128px. Il corpo si adatta alla parola più lunga, così il titolo non esce mai dallo schermo.
-- **Headline** (400, maiuscolo): titoli di sezione.
+- **Display** (500, solo contorno, maiuscolo): nome nella hero e titolo di ogni sezione. Il tratto è lo 0.0234em, cioè 3px a 128px. Il corpo si adatta alla parola più lunga, così il titolo non esce mai dallo schermo.
+- **Headline** (400, maiuscolo): titoli dentro le sezioni (Game, Graphic, Website) e capitoli delle pagine progetto.
 - **Title** (500, 1.5rem): progetti, righe, colonne.
 - **Body** (400, 1.125rem, interlinea 1.55): testo, al massimo 58–60 caratteri per riga.
 - **Label** (400, 15px): voci del menu.
 
 ### Named Rules
-**Il contorno è per i titoli.** Un solo titolo a contorno per pagina. Sotto i 30px il testo è sempre pieno.
+**Il contorno è per i titoli.** Un solo titolo a contorno per sezione. Sotto i 30px il testo è sempre pieno.
 
 ## 4. Elevation
 
@@ -136,16 +136,16 @@ Nessuna ombra, nessun bagliore, nessuna sfumatura. L'unica profondità è l'ordi
 
 ### Riquadro di selezione (`.sel`, `.pick`)
 Tratteggio chiaro da 1px con quattro maniglie ciano da 6px, a cavallo del bordo.
-- `.sel`: sempre visibile. Titolo di pagina, nome nella hero, viso nella foto.
+- `.sel`: sempre visibile. Titolo di sezione, nome nella hero, viso nella foto.
 - `.pick`: compare sull'elemento sotto il mouse. Progetti, righe, icone, carte.
 - **Focus da tastiera:** lo stesso riquadro, a linea piena ciano.
 - `--out` è la distanza dal contenuto: 3px, oppure 0.75rem attorno alle immagini.
 
 ### Fascia (`.band`)
-Ciano pieno, testo `#111` maiuscolo, attaccata al bordo sinistro dello schermo. Sta sotto al titolo e regge il link "Contattami". Nel case study SiegeCore prende il colore di ogni fazione.
+Ciano pieno, testo `#111` maiuscolo, attaccata al bordo sinistro dello schermo. Sta sotto al titolo e, in fondo alla home, regge il link "Contattami". Nel case study SiegeCore prende il colore di ogni fazione.
 
 ### Cornice e menu
-Due linee identiche, quella in basso capovolta. Le quattro pastiglie corrispondono alle quattro pagine: si accende quella aperta. Il menu sta nella tacca in basso, con i triangoli al centro che riportano alla hero. Nella hero i triangoli, sopra e sotto, sono ciano. Su telefono la tacca si stringe attorno ai triangoli e le voci si dividono la larghezza.
+Due linee identiche, quella in basso capovolta. Le quattro pastiglie corrispondono alle quattro sezioni del menu: si accende, insieme alla voce, quella al centro dello schermo. Nelle pagine progetto resta accesa Progetti. Il menu sta nella tacca in basso, con i triangoli al centro che riportano alla hero. Nella hero i triangoli, sopra e sotto, sono ciano. Su telefono la tacca si stringe attorno ai triangoli e le voci si dividono la larghezza.
 
 ### Schede progetto
 Immagine e testo senza contenitore. Le immagini Graphic, e la galleria dei lavori vettorizzati, hanno la stessa altezza in ogni riga e larghezza proporzionale; i loghi scuri stanno su un foglio `#F1F1F1`. SiegeCore apre la sezione a tutta larghezza, con il testo allineato in alto all'immagine.
@@ -154,15 +154,17 @@ Immagine e testo senza contenitore. Le immagini Graphic, e la galleria dei lavor
 Rettangoli ciano pieni o a filo ciano, senza raggio. In hover diventano chiari.
 
 ### Foto (`Portrait`)
-Sdraiata, entra dal bordo destro. Tre livelli: foto, riquadro sul viso, testa ritagliata sopra il riquadro. La stessa nella hero e nel profilo.
+Sdraiata, entra dal bordo destro. Tre livelli: foto, riquadro sul viso, testa ritagliata sopra il riquadro. Una sola per hero e profilo: su desktop resta ferma mentre il testo scorre; su telefono sta solo nella hero.
 
 ### Cursore (`.cursor`)
 Cerchio da 2.75rem centrato sul puntatore, che sostituisce la freccia: rende in negativo ciò che ha sotto. Si allarga di una volta e mezza su link e bottoni, al posto della manina. Solo con mouse o trackpad.
 
 ### Movimento
-- Entrata delle pagine: le linee si aprono dal centro, il riquadro del titolo si traccia da angolo ad angolo, la fascia scivola dal bordo.
+- Apertura del sito: le linee della cornice si aprono dal centro.
+- Entrata delle sezioni, quando il titolo arriva sullo schermo: il riquadro si traccia da angolo ad angolo, la fascia scivola dal bordo.
+- Il menu scorre fino alla sezione. Verso una pagina progetto e ritorno si passa di netto, e si ritrova il punto da cui si era partiti.
 - Entrata della hero, circa 3 secondi: solo la cornice; cursore ciano; «Hi there» battuto a macchina, con due segni in codice ciano che diventano lettere; «I’m» e un quadratino ciano; il quadratino si apre nel riquadro del nome e, insieme, un secondo si apre sulla foto; per ultima la fascia.
-- Il quadratino sono le quattro maniglie sovrapposte: aprendosi, ognuna va al suo angolo. La foto si apre così anche nel profilo.
+- Il quadratino sono le quattro maniglie sovrapposte: aprendosi, ognuna va al suo angolo.
 - Interazione: il nome si cancella e si riscrive (Gabriele / Tommiconlai) e il riquadro si adatta; con Tommiconlai in fondo alla fascia compare GAMER, a colori invertiti; la griglia risponde al mouse.
 - Curva unica: `cubic-bezier(0.16, 1, 0.3, 1)`. Con `prefers-reduced-motion` tutto è immediato.
 

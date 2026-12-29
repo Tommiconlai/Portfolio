@@ -25,7 +25,7 @@ Diretto, tecnico, con ironia (la foto entra sdraiata dal bordo). Voce sicura e c
 
 1. **Il medium è il messaggio.** Il sito dimostra le skill (UI/UX + front-end) costruendole, non raccontandole. Ogni dettaglio curato è una prova di competenza.
 2. **Una sola idea, ovunque.** La metafora della tavola di lavoro è coerente in ogni pagina e funzionale: il riquadro indica cosa è selezionato, non decora.
-3. **Colpo d'occhio in 5 secondi.** Un recruiter di fretta deve cogliere ruolo e qualità subito: gerarchia spietata, nomi delle pagine chiari, niente attriti tra lui e il lavoro.
+3. **Colpo d'occhio in 5 secondi.** Un recruiter di fretta deve cogliere ruolo e qualità subito: gerarchia spietata, nomi delle sezioni chiari, niente attriti tra lui e il lavoro.
 4. **Personalità prima della convenzione.** A parità di chiarezza, preferire la scelta memorabile e rischiosa a quella sicura e anonima.
 5. **Mostra il lavoro, non l'arredamento.** I progetti sono i protagonisti; la cornice li inquadra, non li soffoca.
 
